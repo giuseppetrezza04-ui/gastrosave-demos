@@ -51,6 +51,13 @@ header nav a{text-decoration:none}
 .g small{font:400 11px Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-left:8px;vertical-align:2px}
 .hinweis{margin-top:26px;text-align:center;font-size:13.5px;color:var(--mute)}
 
+.drei{max-width:960px;margin:clamp(40px,6vw,70px) auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.drei div{padding:28px 22px}
+.drei div+div{border-left:1px solid var(--line)}
+.drei h3{font:italic 500 30px "Cormorant Garamond",serif;color:var(--gold)}
+.drei p{margin:8px 0 0;font-size:15.5px;color:#d9cdb6}
+@media(max-width:720px){.drei{grid-template-columns:minmax(0,1fr)}.drei div+div{border-left:0;border-top:1px solid var(--line)}}
+
 /* Tageskarte: die Schiefertafel im Holzrahmen */
 .tafel{max-width:620px;margin:clamp(46px,7vw,80px) auto 0;padding:14px;background:linear-gradient(135deg,#5a3d24,#3a2616 55%,#4c331e);box-shadow:0 26px 50px rgba(0,0,0,.5)}
 .tafel .in{background:radial-gradient(circle at 30% 20%,#2c332e,#1c211e 70%);padding:clamp(24px,5vw,44px) clamp(20px,5vw,46px);text-align:center;color:#f1ede2}
@@ -89,8 +96,14 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:22px 20p
   <span class="sc">Benvenuti</span>
   <h2>Italienische Küche<br>im alten Wirtshaus.</h2>
   <div class="orn" aria-hidden="true"><span></span></div>
-  <p>Holz an den Wänden, schwere Tische, eine Stube, wie man sie in Bayern seit Generationen kennt – und aus der Küche kommt Italien. Im Fischerwirt kochen Pino und Maria selbst: frische, hausgemachte Pasta, Fisch und Fleisch, so wie die Familie es gerne isst.</p>
-  <p>Eine kleine Karte, damit alles frisch bleibt. Nehmen Sie Platz.</p>
+  <p>Holz an den Wänden, schwere Tische, eine Stube, wie man sie in Bayern seit Generationen kennt – und aus der Küche kommt Italien. Der Fischerwirt ist ein Familienbetrieb: Pino und Maria stehen selbst am Herd und im Gastraum.</p>
+  <p>Gekocht wird mit frischen Zutaten und mit Zeit. Die Pasta machen wir von Hand, Fisch und Fleisch suchen wir sorgfältig aus, und auf den Teller kommt nur, was wir unserer eigenen Familie servieren würden.</p>
+ </section>
+
+ <section class="drei" aria-label="Wofür wir stehen">
+  <div><h3>Frisch</h3><p>Gute Zutaten, jeden Tag frisch verarbeitet. Deshalb ist unsere Karte klein – und die Tageskarte immer neu.</p></div>
+  <div><h3>Hausgemacht</h3><p>Pasta, Saucen und Dolci entstehen bei uns in der Küche. Von Hand, ohne Abkürzungen.</p></div>
+  <div><h3>Familie</h3><p>Ein Familienbetrieb, in dem die Wirtsleute selbst kochen und servieren. Sie sind bei uns zu Gast, nicht nur am Tisch.</p></div>
  </section>
 
  <section class="tafel" id="heute" aria-labelledby="tk" hidden>
@@ -98,7 +111,7 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:22px 20p
    <h2 id="tk">Tageskarte</h2>
    <span class="dat" id="tkDat"></span>
    <ul id="tkList"></ul>
-   <p id="tkNote">Beispiel für den Entwurf – diese Tafel ändern Sie selbst, jeden Tag in einer Minute.</p>
+   <p id="tkNote">Beispiel für den Entwurf.</p>
   </div>
  </section>
 
@@ -116,9 +129,8 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:22px 20p
   <div><span class="sc">Öffnungszeiten</span><h3>Wir sind da</h3>
    <table><tr><td>Montag</td><td>Ruhetag</td></tr><tr><td>Di – Mi</td><td>17:30–22:00</td></tr><tr><td>Do – Sa</td><td>12:00–14:30 · 17:30–22:00</td></tr><tr><td>Sonntag</td><td>11:30–14:30 · 17:30–22:00</td></tr></table></div>
   <div><span class="sc">Adresse</span><h3>Fischerwirt</h3><p>Scheyerer Straße 3<br>85304 Ilmmünster</p></div>
-  <div><span class="sc">Reservierung</span><h3>Rufen Sie an</h3><p>Telefon <a href="tel:+4984417876422">08441 7876422</a><br>Wir halten Ihnen gern einen Tisch frei.</p></div>
+  <div><span class="sc">Kontakt</span><h3>So erreichen Sie uns</h3><p>Telefon <a href="tel:+4984417876422">08441 7876422</a></p></div>
  </div>
- <a class="ruf" href="tel:+4984417876422">Tisch reservieren</a>
 </section>
 <footer>Fischerwirt · Ristorante da Pino &amp; Maria · Scheyerer Straße 3 · 85304 Ilmmünster · Impressum · Datenschutz<br>Website-Entwurf von GT Solutions</footer>
 

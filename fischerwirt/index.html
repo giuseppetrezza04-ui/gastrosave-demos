@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fischerwirt – Ristorante da Pino &amp; Maria</title>
+<meta property="og:title" content="Fischerwirt – Website-Entwurf von GT Solutions">
+<meta property="og:description" content="Italienische Küche im alten Wirtshaus in Ilmmünster.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#000;--wood:#1d140d;--wood2:#261a11;--gold:#d0b06f;--gold2:#a8894f;--paper:#f4ecdc;--ink:#2b2018;--mute:#7a6a58;--line:rgba(208,176,111,.32)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wood);color:#eadfc9;font:17px/1.65 Lato,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0;line-height:1.1;text-wrap:balance}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sc{font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:22px auto}
+.orn::before,.orn::after{content:"";width:64px;height:1px;background:var(--line)}
+.orn span{width:7px;height:7px;rotate:45deg;border:1px solid var(--gold)}
+
+/* Kopf: schwarz wie das Logo, darunter das Holz der Stube */
+header{background:var(--black);text-align:center;padding:26px 20px 0}
+header nav{display:flex;justify-content:center;gap:clamp(18px,5vw,44px);padding-bottom:22px}
+header nav a{text-decoration:none}
+.hero{padding:clamp(10px,3vw,30px) 0 clamp(46px,8vw,84px);background:linear-gradient(var(--black) 55%,var(--wood))}
+.hero img{width:min(330px,70vw);height:auto;display:block;margin:0 auto}
+.hero h1{font-size:clamp(46px,9vw,92px);letter-spacing:.02em;color:#f3e9d4;margin-top:6px}
+.hero p{font:italic 400 clamp(20px,3vw,26px)/1.3 "Cormorant Garamond",serif;color:var(--gold);margin:8px 0 0}
+
+/* Holzvertäfelung: schmale Bretter, ganz leise */
+.stube{background:repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 1px,transparent 1px 86px),linear-gradient(var(--wood),var(--wood2));padding:clamp(50px,9vw,110px) 20px}
+.txt{max-width:640px;margin:0 auto;text-align:center}
+.txt h2{font-size:clamp(34px,5.4vw,52px);color:#f3e9d4}
+.txt p{margin:18px 0 0;color:#d9cdb6}
+
+/* Die Karte: Papier im Rahmen, wie an der Wirtshaustür */
+.karte{max-width:860px;margin:clamp(50px,8vw,90px) auto 0;background:var(--paper);color:var(--ink);padding:clamp(26px,5vw,60px);outline:1px solid var(--gold2);outline-offset:-10px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.karte>h2{text-align:center;font-size:clamp(38px,6vw,58px)}
+.karte>p{text-align:center;color:var(--mute);margin:6px 0 0;font:italic 400 19px "Cormorant Garamond",serif}
+.karte .orn{color:var(--gold2)}.karte .orn::before,.karte .orn::after{background:rgba(168,137,79,.5)}.karte .orn span{border-color:var(--gold2)}
+.gang{margin-top:34px}
+.gang h3{text-align:center;font-size:15px;font-family:Lato,sans-serif;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px}
+.g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:12px 0;border-bottom:1px solid rgba(43,32,24,.12)}
+.g b{font:500 23px/1.2 "Cormorant Garamond",serif}
+.g i{font:500 21px "Cormorant Garamond",serif;font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
+.g span{grid-column:1/-1;color:var(--mute);font-size:15px}
+.g small{font:400 11px Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-left:8px;vertical-align:2px}
+.hinweis{margin-top:26px;text-align:center;font-size:13.5px;color:var(--mute)}
+
+.info{background:var(--black);padding:clamp(50px,8vw,96px) 20px;text-align:center}
+.cols{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.cols h3{font-size:28px;color:#f3e9d4;margin:8px 0 10px}
+.cols p{margin:0;color:#cfc3ac}
+table{margin:0 auto;border-collapse:collapse;color:#cfc3ac}td{padding:2px 8px;text-align:left;white-space:nowrap}td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ruf{display:inline-block;margin-top:36px;padding:14px 30px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.ruf:hover{background:var(--gold);color:#000}
+footer{background:var(--black);border-top:1px solid var(--line);padding:22px 20px 34px;text-align:center;font-size:12.5px;color:#8f836f}
+@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}.stube{background:linear-gradient(var(--wood),var(--wood2))}}
+</style>
+</head>
+<body>
+<header>
+ <nav aria-label="Hauptmenü"><a class="sc" href="#haus">Das Haus</a><a class="sc" href="#karte">Speisekarte</a><a class="sc" href="#besuch">Besuch</a></nav>
+</header>
+<section class="hero" style="text-align:center">
+ <img src="logo.jpg" width="665" height="435" alt="Logo Pino Maria: ein Teller mit zwei Gabeln">
+ <h1>Fischerwirt</h1>
+ <p>Ristorante da Pino &amp; Maria · Ilmmünster</p>
+</section>
+
+<main class="stube">
+ <section class="txt" id="haus">
+  <span class="sc">Benvenuti</span>
+  <h2>Italienische Küche<br>im alten Wirtshaus.</h2>
+  <div class="orn" aria-hidden="true"><span></span></div>
+  <p>Holz an den Wänden, schwere Tische, eine Stube, wie man sie in Bayern seit Generationen kennt – und aus der Küche kommt Italien. Im Fischerwirt kochen Pino und Maria selbst: frische, hausgemachte Pasta, Fisch und Fleisch, so wie die Familie es gerne isst.</p>
+  <p>Eine kleine Karte, damit alles frisch bleibt. Nehmen Sie Platz.</p>
+ </section>
+
+ <section class="karte" id="karte" aria-labelledby="kt">
+  <h2 id="kt">Speisekarte</h2>
+  <p>La carta</p>
+  <div class="orn" aria-hidden="true"><span></span></div>
+  <div id="gaenge"></div>
+  <p class="hinweis">Beispielkarte für den Entwurf – hier steht Ihre aktuelle Karte mit Ihren Preisen.</p>
+ </section>
+</main>
+
+<section class="info" id="besuch">
+ <div class="cols">
+  <div><span class="sc">Öffnungszeiten</span><h3>Wir sind da</h3>
+   <table><tr><td>Montag</td><td>Ruhetag</td></tr><tr><td>Di – Mi</td><td>17:30–22:00</td></tr><tr><td>Do – Sa</td><td>12:00–14:30 · 17:30–22:00</td></tr><tr><td>Sonntag</td><td>11:30–14:30 · 17:30–22:00</td></tr></table></div>
+  <div><span class="sc">Adresse</span><h3>Fischerwirt</h3><p>Scheyerer Straße 3<br>85304 Ilmmünster</p></div>
+  <div><span class="sc">Reservierung</span><h3>Rufen Sie an</h3><p>Telefon <a href="tel:+4984417876422">08441 7876422</a><br>Wir halten Ihnen gern einen Tisch frei.</p></div>
+ </div>
+ <a class="ruf" href="tel:+4984417876422">Tisch reservieren</a>
+</section>
+<footer>Fischerwirt · Ristorante da Pino &amp; Maria · Scheyerer Straße 3 · 85304 Ilmmünster · Impressum · Datenschutz<br>Website-Entwurf von GT Solutions</footer>
+
+<script>
+{
+ /* Speisekarte: hier pflegen – Gang, dann [Name, Beschreibung, Preis, Hinweis] */
+ const KARTE = {
+  'Antipasti': [['Vitello tonnato','Kalbfleisch mit Thunfisch-Kapern-Sauce','13,50'],['Burrata','Mit Kirschtomaten und Basilikum','12,90','vegetarisch']],
+  'Pasta fatta in casa': [['Tagliatelle al ragù','Lange geschmortes Ragù','15,90'],['Ravioli ricotta e spinaci','In Salbeibutter, mit Parmigiano','15,50','vegetarisch'],['Pappardelle ai funghi','Steinpilze und Sahne','16,50','vegetarisch'],['Gnocchi alla sorrentina','Aus dem Ofen, mit Tomate und Mozzarella','14,50','vegetarisch'],['Lasagne della casa','Frische Pastablätter, Ragù und Béchamel','15,90']],
+  'Secondi': [['Saltimbocca alla romana','Kalbsschnitzel mit Parmaschinken und Salbei','22,50'],['Scaloppine al limone','In Zitronen-Weißwein-Sauce','21,50'],['Filetto ai ferri','Rinderfilet vom Grill, Rucola und Parmigiano','29,90'],['Pesce del giorno','Fragen Sie uns nach dem Fisch des Tages','Tagespreis']],
+  'Dolci': [['Tiramisù','Nach Marias Rezept','7,50'],['Panna cotta','Mit Beerensauce','6,90'],['Affogato al caffè','Vanilleeis mit heißem Espresso','5,90']]
+ };
+ document.getElementById('gaenge').innerHTML = Object.entries(KARTE).map(([gang, list]) => `<div class="gang"><h3>${gang}</h3>` +
+  list.map(([n, d, p, h]) => `<div class="g"><b>${n}${h ? `<small>${h}</small>` : ''}</b><i>${/\d/.test(p) ? p + ' €' : p}</i><span>${d}</span></div>`).join('') + '</div>').join('');
+}
+</script>
+</body>
+</html>

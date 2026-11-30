@@ -24,7 +24,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* Kopf: schwarz wie das Logo, darunter das Holz der Stube */
 header{background:var(--black);text-align:center;padding:26px 20px 0}
-header nav{display:flex;justify-content:center;gap:clamp(18px,5vw,44px);padding-bottom:22px}
+header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(14px,4vw,44px);padding-bottom:22px}
 header nav a{text-decoration:none}
 .hero{padding:clamp(10px,3vw,30px) 0 clamp(46px,8vw,84px);background:linear-gradient(var(--black) 55%,var(--wood))}
 .hero img{width:min(330px,70vw);height:auto;display:block;margin:0 auto}
@@ -51,6 +51,18 @@ header nav a{text-decoration:none}
 .g small{font:400 11px Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-left:8px;vertical-align:2px}
 .hinweis{margin-top:26px;text-align:center;font-size:13.5px;color:var(--mute)}
 
+/* Tageskarte: die Schiefertafel im Holzrahmen */
+.tafel{max-width:620px;margin:clamp(46px,7vw,80px) auto 0;padding:14px;background:linear-gradient(135deg,#5a3d24,#3a2616 55%,#4c331e);box-shadow:0 26px 50px rgba(0,0,0,.5)}
+.tafel .in{background:radial-gradient(circle at 30% 20%,#2c332e,#1c211e 70%);padding:clamp(24px,5vw,44px) clamp(20px,5vw,46px);text-align:center;color:#f1ede2}
+.tafel h2{font:italic 500 clamp(36px,6vw,52px)/1 "Cormorant Garamond",serif}
+.tafel .dat{display:block;margin-top:8px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.tafel ul{list-style:none;margin:22px 0 0;padding:0}
+.tafel li{padding:12px 0;border-top:1px dashed rgba(241,237,226,.25)}
+.tafel li b{display:block;font:500 25px/1.2 "Cormorant Garamond",serif}
+.tafel li span{display:block;font-size:14.5px;color:#c9c4b6}
+.tafel li i{display:block;margin-top:2px;font:italic 500 21px "Cormorant Garamond",serif;color:var(--gold)}
+.tafel p{margin:16px 0 0;font-size:13px;color:#a9a493}
+
 .info{background:var(--black);padding:clamp(50px,8vw,96px) 20px;text-align:center}
 .cols{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
 .cols h3{font-size:28px;color:#f3e9d4;margin:8px 0 10px}
@@ -59,12 +71,12 @@ table{margin:0 auto;border-collapse:collapse;color:#cfc3ac}td{padding:2px 8px;te
 .ruf{display:inline-block;margin-top:36px;padding:14px 30px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
 .ruf:hover{background:var(--gold);color:#000}
 footer{background:var(--black);border-top:1px solid var(--line);padding:22px 20px 34px;text-align:center;font-size:12.5px;color:#8f836f}
-@media(max-width:720px){.cols{grid-template-columns:minmax(0,1fr)}.stube{background:linear-gradient(var(--wood),var(--wood2))}}
+@media(max-width:720px){header nav .sc{font-size:11px;letter-spacing:.16em}.cols{grid-template-columns:minmax(0,1fr)}.stube{background:linear-gradient(var(--wood),var(--wood2))}}
 </style>
 </head>
 <body>
 <header>
- <nav aria-label="Hauptmenü"><a class="sc" href="#haus">Das Haus</a><a class="sc" href="#karte">Speisekarte</a><a class="sc" href="#besuch">Besuch</a></nav>
+ <nav aria-label="Hauptmenü"><a class="sc" href="#haus">Das Haus</a><a class="sc" href="#heute">Tageskarte</a><a class="sc" href="#karte">Speisekarte</a><a class="sc" href="#besuch">Besuch</a></nav>
 </header>
 <section class="hero" style="text-align:center">
  <img src="logo.jpg" width="665" height="435" alt="Logo Pino Maria: ein Teller mit zwei Gabeln">
@@ -79,6 +91,15 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:22px 20p
   <div class="orn" aria-hidden="true"><span></span></div>
   <p>Holz an den Wänden, schwere Tische, eine Stube, wie man sie in Bayern seit Generationen kennt – und aus der Küche kommt Italien. Im Fischerwirt kochen Pino und Maria selbst: frische, hausgemachte Pasta, Fisch und Fleisch, so wie die Familie es gerne isst.</p>
   <p>Eine kleine Karte, damit alles frisch bleibt. Nehmen Sie Platz.</p>
+ </section>
+
+ <section class="tafel" id="heute" aria-labelledby="tk" hidden>
+  <div class="in">
+   <h2 id="tk">Tageskarte</h2>
+   <span class="dat" id="tkDat"></span>
+   <ul id="tkList"></ul>
+   <p id="tkNote">Beispiel für den Entwurf – diese Tafel ändern Sie selbst, jeden Tag in einer Minute.</p>
+  </div>
  </section>
 
  <section class="karte" id="karte" aria-labelledby="kt">
@@ -103,6 +124,19 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:22px 20p
 
 <script>
 {
+ /* Tageskarte: Quelle ist eine Tabelle (CSV: Gericht;Beschreibung;Preis – eine Zeile pro Gericht).
+    TAGESKARTE_URL leer = Beispiel unten. Keine Zeilen = die Tafel wird nicht gezeigt. */
+ const TAGESKARTE_URL = '';
+ const BEISPIEL = [['Tortelli di zucca','Hausgemacht, mit Salbeibutter und Amaretti','16,50'],['Orata al forno','Dorade aus dem Ofen mit Kartoffeln und Oliven','24,90'],['Tagliata di manzo','Rinderrücken, Rucola, Parmigiano','26,50']];
+ const tafel = rows => { rows = rows.filter(r => r[0]); if (!rows.length) return;
+  const esc = v => String(v || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.getElementById('tkDat').textContent = 'Heute · ' + new Date().toLocaleDateString('de-DE', {weekday: 'long', day: 'numeric', month: 'long'});
+  document.getElementById('tkList').innerHTML = rows.slice(0, 8).map(([n, d, p]) => `<li><b>${esc(n)}</b>${d ? `<span>${esc(d)}</span>` : ''}${p ? `<i>${esc(p)}${/\d/.test(p) && !/€/.test(p) ? ' €' : ''}</i>` : ''}</li>`).join('');
+  document.getElementById('heute').hidden = false; };
+ const csv = t => t.trim().split(/\r?\n/).map(l => (l.match(/("([^"]|"")*"|[^;,\t]*)([;,\t]|$)/g) || []).map(c => c.replace(/[;,\t]$/, '').replace(/^"|"$/g, '').replace(/""/g, '"').trim())).filter((r, i) => !(i === 0 && /gericht/i.test(r[0] || '')));
+ if (TAGESKARTE_URL) fetch(TAGESKARTE_URL, {cache: 'no-store'}).then(r => r.ok ? r.text() : Promise.reject()).then(t => { document.getElementById('tkNote').remove(); tafel(csv(t)); }).catch(() => {});
+ else tafel(BEISPIEL);
+
  /* Speisekarte: hier pflegen – Gang, dann [Name, Beschreibung, Preis, Hinweis] */
  const KARTE = {
   'Antipasti': [['Vitello tonnato','Kalbfleisch mit Thunfisch-Kapern-Sauce','13,50'],['Burrata','Mit Kirschtomaten und Basilikum','12,90','vegetarisch']],

@@ -108,7 +108,7 @@ footer{padding:26px max(5vw,16px) 110px;border-top:1px solid var(--line);color:v
  <a class="l" href="#ofen">Il forno</a>
  <a class="l" href="#karte">La carta</a>
  <a class="l" href="#tisch">Prenota</a>
- <a class="btn js-order" href="#karte">Ordina</a>
+ <a class="btn js-order" href="#karte">Asporto</a>
 </nav>
 
 <section class="wheel" id="top" aria-label="La carta che gira">
@@ -133,7 +133,7 @@ footer{padding:26px max(5vw,16px) 110px;border-top:1px solid var(--line);color:v
  <div>
   <span class="mono">— Prenota</span>
   <h2>Un tavolo per stasera?</h2>
-  <p>Data, ora, persone: fatto. La richiesta arriva direttamente a noi, senza telefonata e senza app.</p>
+  <p>Data, ora, persone: fatto. La richiesta arriva direttamente a noi, senza telefonata.</p>
  </div>
  <form id="reservieren">
   <label>Data<input type="date" id="r-date" required></label>
@@ -150,23 +150,24 @@ footer{padding:26px max(5vw,16px) 110px;border-top:1px solid var(--line);color:v
  <span class="mono">— La carta</span>
  <h2>Tutto quello che esce dal forno.</h2>
  <div class="grid" id="grid"></div>
+ <p style="margin-top:28px"><a class="btn js-order" href="#karte">Ordina per asporto</a></p>
  
 </div></section>
 
 <section class="band info" id="kontakt"><div class="in">
  <div><span class="mono">Indirizzo</span><h3>Tonda</h3><p>Via Esempio 1<br>20100 Città<br><br>Telefono <a href="tel:+390200000000">02 0000000</a></p></div>
  <div><span class="mono">Orari</span><h3>Vi aspettiamo</h3><table class="hours"><tr><td>Lunedì</td><td>chiuso</td></tr><tr><td>Mar – Dom</td><td>12:00–14:30 · 18:30–23:00</td></tr></table></div>
- <div><span class="mono">Asporto</span><h3>Da portare via</h3><p>Scegliete dalla carta, chiamateci e passate a ritirare all’ora che preferite.</p></div>
+ <div><span class="mono">Asporto</span><h3>Da portare via</h3><p>Ordinate online dalla carta e passate a ritirare all’ora che preferite.</p></div>
 </div></section>
 
-<footer><span>Tonda · Via Esempio 1 · 20100 Città · Pagina di esempio: nome, carta e prezzi sono esempi</span><span>Pagina di esempio di GT Solutions · Immagini: esempi, generate con IA</span></footer>
+<footer><span>Tonda · Via Esempio 1 · 20100 Città · Pagina di esempio: nome, carta e prezzi sono esempi</span><span>Pagina di esempio di GT Solutions · Prenotazioni e asporto con GastroLive · Immagini: esempi, generate con IA</span></footer>
 
-<div class="cart" id="cart" role="status"><span id="cartTxt"></span><a class="btn js-order" href="#karte">Alla carta</a></div>
+<div class="cart" id="cart" role="status"><span id="cartTxt"></span><a class="btn js-order" href="#karte">Ordina per asporto</a></div>
 
 <script>
 {
  /* Link ordini: vuoto = i pulsanti portano alla carta */
- const BESTELL_URL = '';
+ const BESTELL_URL = 'https://gastro-save.com/app/r/chebello';
  const order = () => document.querySelectorAll('.js-order').forEach(a => { if (BESTELL_URL) { a.href = BESTELL_URL; a.target = '_blank'; a.rel = 'noopener'; } });
 
  /* Personalisierung per Link: ?n=Name&o=Ort&s=Straße&p=PLZ Ort&t=Telefon (nichts wird gespeichert) */

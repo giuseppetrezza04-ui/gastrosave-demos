@@ -111,9 +111,15 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
  .card,.two,.cols{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.hint::after{animation:none}.step{transition:none}.say p span{opacity:1}.card.sw>*{animation:none}}
+html.scad body>*:not(#scad){display:none!important}html.scad{overflow:hidden}#scad{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:#120d0a;color:#f5ecdc;text-align:center;font:17px/1.6 Inter,system-ui,sans-serif}#scad div{max-width:520px}#scad small{letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:#d2a95a}#scad h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:14px 0 16px}#scad p{margin:0 0 14px;color:#cfc2ad}#scad a{color:#fff}
 </style>
 </head>
 <body>
+<script>
+/* Bozza a tempo: dopo questa data la pagina mostra solo l'avviso di scadenza */
+(function(){var SCADE='2026-12-24';if(new Date()>new Date(SCADE+'T23:59:59')){document.documentElement.className+=' scad';var d=document.createElement('div');d.id='scad';d.innerHTML='<div><small>GT Solutions</small><h1>Questa bozza è scaduta</h1><p>Era una bozza a tempo, preparata per il Ristorante Il Faro e rimasta online fino al 24.12.2026.</p><p>Vi interessa ancora? Scriveteci e la riapriamo:<br><a href="mailto:info@gastro-save.com">info@gastro-save.com</a> · <a href="https://wa.me/491715778053">WhatsApp +49 171 5778053</a></p></div>';document.body.insertBefore(d,document.body.firstChild);document.title='Bozza scaduta';}})();
+</script>
+
 <nav id="nav" aria-label="Menu principale">
  <a class="logo" href="#top">Il Faro</a>
  <a class="l" href="#percorso">Il menu</a><a class="l" href="#feste">Le feste</a><a class="l" href="#qr">Menu QR</a><a class="l" href="#dove">Dove siamo</a>
@@ -181,7 +187,7 @@ footer .wrap{display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-bet
  <div class="rv"><span class="eyebrow">Orari</span><h3>Giorni e orari</h3><p>Li inseriamo secondo le vostre indicazioni.</p></div>
 </div></section>
 
-<footer><div class="wrap"><span>Ristorante Il Faro · Via Tagliata 12 · Rodello (CN) · Bozza: testi e menu ripresi dal vostro sito e dal vostro profilo Instagram, da confermare</span><span>Bozza di GT Solutions · Immagini: esempi, generate con IA · «Prenota online» apre un’app di prova, non collegata al ristorante</span></div></footer>
+<footer><div class="wrap"><span>Ristorante Il Faro · Via Tagliata 12 · Rodello (CN) · Bozza: testi e menu ripresi dal vostro sito e dal vostro profilo Instagram, da confermare</span><span>Bozza di GT Solutions, online fino al 24.12.2026 · Immagini: esempi, generate con IA · «Prenota online» apre un’app di prova, non collegata al ristorante</span></div></footer>
 
 <script>
 {

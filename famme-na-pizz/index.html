@@ -101,9 +101,15 @@ footer{padding:26px max(5vw,16px) 110px;border-top:1px solid var(--line);color:v
 }
 @media(prefers-reduced-motion:reduce){.chips li{transition:none}html{scroll-behavior:auto}}
 .qr{justify-self:center;display:grid;justify-items:center;gap:6px;background:#fff;color:#16100e;border-radius:22px;padding:22px 22px 18px;width:min(100%,300px);text-align:center}.qr .qrc{width:100%;aspect-ratio:1}.qr b{font:800 20px/1.1 Archivo,sans-serif;margin-top:6px}.qr .mono{color:#6b5f57}
+html.scad body>*:not(#scad){display:none!important}html.scad{overflow:hidden}#scad{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:#120d0a;color:#f5ecdc;text-align:center;font:17px/1.6 Inter,system-ui,sans-serif}#scad div{max-width:520px}#scad small{letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:#d2a95a}#scad h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:14px 0 16px}#scad p{margin:0 0 14px;color:#cfc2ad}#scad a{color:#fff}
 </style>
 </head>
 <body>
+<script>
+/* Bozza a tempo: dopo questa data la pagina mostra solo l'avviso di scadenza */
+(function(){var SCADE='2026-12-24';if(new Date()>new Date(SCADE+'T23:59:59')){document.documentElement.className+=' scad';var d=document.createElement('div');d.id='scad';d.innerHTML='<div><small>GT Solutions</small><h1>Questa bozza è scaduta</h1><p>Era una bozza a tempo, preparata per Famme’ na pizz’ e rimasta online fino al 24.12.2026.</p><p>Vi interessa ancora? Scriveteci e la riapriamo:<br><a href="mailto:info@gastro-save.com">info@gastro-save.com</a> · <a href="https://wa.me/491715778053">WhatsApp +49 171 5778053</a></p></div>';document.body.insertBefore(d,document.body.firstChild);document.title='Bozza scaduta';}})();
+</script>
+
 <nav aria-label="Menu principale">
  <a class="logo" href="#top">Famme’ na pizz’</a>
  <a class="l" href="#ofen">Il forno</a>
@@ -154,7 +160,7 @@ footer{padding:26px max(5vw,16px) 110px;border-top:1px solid var(--line);color:v
  <div><span class="mono">Asporto e consegna</span><h3>A casa o al banco</h3><p>Ordinate online dalla carta e passate a ritirare all’ora che preferite. Per la consegna a domicilio chiamateci.</p></div>
 </div></section>
 
-<footer><span>Famme’ na pizz’ · Via Legnano 47 · 20081 Abbiategrasso · Bozza: carta e prezzi ripresi dal vostro menu su Instagram, da confermare · immagini di esempio</span><span>Bozza di GT Solutions · Asporto con GastroLive (app di prova, non collegata al locale) · Immagini: esempi, generate con IA</span></footer>
+<footer><span>Famme’ na pizz’ · Via Legnano 47 · 20081 Abbiategrasso · Bozza: carta e prezzi ripresi dal vostro menu su Instagram, da confermare · immagini di esempio</span><span>Bozza di GT Solutions, online fino al 24.12.2026 · Asporto con GastroLive (app di prova, non collegata al locale) · Immagini: esempi, generate con IA</span></footer>
 
 <div class="cart" id="cart" role="status"><span id="cartTxt"></span><a class="btn js-order" href="#karte">Ordina per asporto</a></div>
 

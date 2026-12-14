@@ -150,11 +150,11 @@ footer{padding:26px max(5vw,16px) 110px;border-top:1px solid var(--line);color:v
 
 <section class="band info" id="kontakt"><div class="in">
  <div><span class="mono">Indirizzo</span><h3>Famme’ na pizz’</h3><p>Via Legnano 47<br>20081 Abbiategrasso<br><br>Telefono <a href="tel:+393758194666">375 819 4666</a></p></div>
- <div><span class="mono">Orari</span><h3>Vi aspettiamo</h3><table class="hours"><tr><td>Lunedì</td><td>chiuso</td></tr><tr><td>Mar – Dom</td><td>18:00–23:00</td></tr></table></div>
+ <div><span class="mono">Orari</span><h3>Vi aspettiamo</h3><table class="hours"><tr><td>Lunedì</td><td>chiuso</td></tr><tr><td>Mar – Dom</td><td>18:30–23:00</td></tr></table></div>
  <div><span class="mono">Asporto e consegna</span><h3>A casa o al banco</h3><p>Ordinate online dalla carta e passate a ritirare all’ora che preferite. Per la consegna a domicilio chiamateci.</p></div>
 </div></section>
 
-<footer><span>Famme’ na pizz’ · Via Legnano 47 · 20081 Abbiategrasso · Bozza: carta, prezzi e immagini sono esempi</span><span>Bozza di GT Solutions · Asporto con GastroLive (app di prova, non collegata al locale) · Immagini: esempi, generate con IA</span></footer>
+<footer><span>Famme’ na pizz’ · Via Legnano 47 · 20081 Abbiategrasso · Bozza: carta e prezzi ripresi dal vostro menu su Instagram, da confermare · immagini di esempio</span><span>Bozza di GT Solutions · Asporto con GastroLive (app di prova, non collegata al locale) · Immagini: esempi, generate con IA</span></footer>
 
 <div class="cart" id="cart" role="status"><span id="cartTxt"></span><a class="btn js-order" href="#karte">Ordina per asporto</a></div>
 
@@ -182,25 +182,25 @@ footer{padding:26px max(5vw,16px) 110px;border-top:1px solid var(--line);color:v
  const B = 'https://d8j0ntlcm91z4.cloudfront.net/user_3FGw5P8xBkfK8p8SNSjW3qLp5wy/';
  const IMG = ['hf_20261123_211854_51e8c903-d344-4d8d-ba73-6040064e26a5.png','hf_20261123_211856_6ae57aa0-301b-4ab6-b98e-1ce1d43f6be3.png','hf_20261123_211854_0fbe0b8e-276a-4a3c-8c6c-aa4485564627.png','hf_20261123_211855_f83d9f1a-de19-4e5d-9292-584fd219f491.png','hf_20261123_211858_c9f9459b-896f-454b-9d4d-5b84d7b13e40.png'].map(x => B + x), OVEN = B + 'hf_20261121_194023_0de893a6-4f50-4b44-a91d-459eacf404ac.png';
  const P = [
-  {n:'Marinara', d:'La più antica di tutte: pomodoro, aglio, origano e olio. Senza formaggio, e non le manca niente.', z:['Pomodoro San Marzano','Aglio','Origano','Olio extravergine'], a:'glutine', p:6, tag:'Vegana'},
-  {n:'Margherita', d:'Pomodoro, fior di latte e basilico. Tre ingredienti da cui si riconosce una pizzeria.', z:['Pomodoro San Marzano','Fior di latte','Basilico','Olio extravergine'], a:'glutine, latte', p:7, tag:'La classica'},
-  {n:'Burrata e Rucola', d:'Una burrata intera al centro, messa dopo la cottura, con rucola e pomodorini.', z:['Burrata','Rucola','Pomodorini','Parmigiano'], a:'glutine, latte', p:12, tag:'Consigliata'},
-  {n:'Funghi e Tartufo', d:'Pizza bianca con funghi e tartufo nero. Il profumo arriva al tavolo prima di lei.', z:['Funghi champignon','Tartufo nero','Fior di latte','Prezzemolo'], a:'glutine, latte', p:13, tag:'Bianca'},
-  {n:'Diavola', d:'Salame piccante e peperoncino su pomodoro e mozzarella. Per chi la vuole decisa.', z:['Salame piccante','Peperoncino','Fior di latte','Pomodoro'], a:'glutine, latte', p:9.5, tag:'Piccante'}
+  {n:'Marinara', d:'La più antica di tutte: pomodoro, aglio, origano e olio. Senza formaggio, e non le manca niente.', z:['Pomodoro','Aglio','Origano','Olio extravergine d’oliva'], a:'glutine', p:5, m:10, tag:'Classica'},
+  {n:'Margherita', d:'Pomodoro, mozzarella e basilico fresco. Tre ingredienti da cui si riconosce una pizzeria.', z:['Pomodoro','Mozzarella','Basilico fresco'], a:'glutine, latte', p:6, m:12, tag:'Classica'},
+  {n:'Bufala', d:'Pomodoro, mozzarella di bufala e basilico. Semplice, e per questo difficile da fare bene.', z:['Pomodoro','Mozzarella di bufala','Basilico'], a:'glutine, latte', p:9, m:18, tag:'Classica'},
+  {n:'Porcina', d:'Base mozzarella con porcini e salsiccia. Il profumo arriva prima di lei.', z:['Mozzarella','Porcini','Salsiccia','Basilico'], a:'glutine, latte', p:10, m:20, tag:'Bianca'},
+  {n:'Diavola', d:'Pomodoro, mozzarella e salame piccante. Per chi la vuole decisa.', z:['Pomodoro','Mozzarella','Salame piccante'], a:'glutine, latte', p:7.5, m:15, tag:'Piccante'}
  ];
  const N = P.length, eur = v => v.toFixed(2).replace('.', ',') + ' €', $ = id => document.getElementById(id);
  const stage = $('stage'), panel = $('panel'), wheel = document.querySelector('.wheel');
  const boards = P.map((x, i) => { const b = document.createElement('div'); b.className = 'board'; b.style.backgroundImage = `url('${IMG[i]}')`; b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'Pizza ' + x.n); stage.prepend(b); return b; });
  $('dots').innerHTML = P.map(() => '<i></i>').join(''); const dots = [...$('dots').children];
  let cur = -1, big = false; const cart = [];
- const price = () => P[cur].p + (big ? 3 : 0);
+ const price = () => big ? P[cur].m : P[cur].p;
  const drawPrice = () => { panel.querySelector('.pr').textContent = eur(price()); panel.querySelectorAll('.sizes button').forEach((b, k) => b.setAttribute('aria-pressed', String(!!k === big))); };
  const setPizza = i => { if (i === cur) return; cur = i; const x = P[i];
   panel.classList.remove('in');
   panel.innerHTML = `<div class="no"><b>0${i + 1} / 0${N}</b><span class="mono">${x.tag}</span></div><h1>${x.n}</h1><p>${x.d}</p>
    <ul class="chips">${x.z.map((z, k) => `<li style="transition-delay:${k * 70}ms">${z}</li>`).join('')}</ul>
    <div class="all">Allergeni: ${x.a}</div>
-   <div class="sizes" role="group" aria-label="Misura"><button type="button">Ø 28 cm</button><button type="button">Ø 33 cm · + 3,00 €</button></div>
+   <div class="sizes" role="group" aria-label="Misura"><button type="button">Normale</button><button type="button">Maxi</button></div>
    <div class="buy"><span class="pr"></span><button class="btn" type="button" id="add">Aggiungi</button></div>`;
   drawPrice(); dots.forEach((d, k) => d.classList.toggle('on', k === i));
   requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('in'))); };
@@ -209,7 +209,7 @@ footer{padding:26px max(5vw,16px) 110px;border-top:1px solid var(--line);color:v
    $('cartTxt').innerHTML = `${cart.length} nel carrello <small>· ${eur(sum)}</small>`; $('cart').classList.add('on'); document.body.classList.add('hascart'); } });
 
  /* Karte unten */
- const more = [['Calzoncino fritto','Pomodoro e mozzarella',3,-1],['Patatine fritte','Porzione piccola o grande',3,-1],['Bufala','Mozzarella di bufala, pomodorini, basilico',11,1],['Prosciutto e Funghi','Prosciutto cotto, funghi, fior di latte',10,3],['Quattro Formaggi','Quattro formaggi, senza pomodoro',10.5,3],['Pastiera napoletana','La fetta, fatta in casa',5,-1],['Panna cotta','Con salsa ai frutti di bosco',5,-1]];
+ const more = [['Quattro stagioni','Pomodoro, mozzarella, prosciutto cotto, carciofi, funghi, olive nere',9,-1],['Capricciosa','Pomodoro, mozzarella, prosciutto cotto, funghi, carciofi, olive',9,-1],['Norma','Pomodoro, mozzarella, melanzane, ricotta salata in uscita',8.5,-1],['Parmigiana','Pomodoro, mozzarella, parmigiana di melanzane, polpette',9,-1],['Carrettiera','Base mozzarella, friarielli, salsiccia, basilico',9,-1],['Cafona','Base mozzarella, mortadella, topping al pistacchio, granella',10,-1],['Matriciana','Pomodoro, mozzarella, cipolla, guanciale, pomodorini, ricotta salata',12,-1],['Carbonara','Base mozzarella, tuorlo d’uovo, guanciale, ricotta salata',12,-1],['Pizza Fichissima!','Base mozzarella, fichi secchi, speck, noci, miele',14,-1],['Calzoncino fritto','Pomodoro e mozzarella',3,-1],['Frittatina di pasta','Al pezzo',2,-1],['Crocchè di patate','Al pezzo',2,-1],['Patatine fritte','Piccola · grande 6,00 €',4,-1]];
  $('grid').innerHTML = P.map((x, i) => [x.n, x.z.join(', '), x.p, i]).concat(more).map(([n, d, p, k]) => `<div class="g"><div class="th"${k >= 0 ? ` style="background-image:url('${IMG[k]}')"` : ''}></div><div><b>${n}</b><span>${d}</span></div><i>${eur(p)}</i></div>`).join('');
  $('ovenPh').style.backgroundImage = `url('${OVEN}')`;
  order();

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>La Colonna – Bozza del sito</title>
+<meta property="og:title" content="La Colonna – Bozza del sito, di GT Solutions">
+<meta property="og:description" content="Pizzeria d’asporto a Busto Garolfo: la carta che gira, consegna a domicilio e menu con il QR.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0a09;--bg2:#17100e;--ink:#f6efe6;--mute:#a79a8f;--red:#e8402f;--line:rgba(246,239,230,.14)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:82%;font-weight:800;letter-spacing:-.015em;line-height:.98;margin:0;text-wrap:balance}
+.mono{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+nav{position:fixed;z-index:20;inset:0 0 auto 0;display:flex;align-items:center;gap:22px;padding:14px max(4vw,16px);background:linear-gradient(var(--bg),rgba(14,10,9,0))}
+nav .logo{display:flex;align-items:center;gap:9px;font:800 17px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .logo::before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--red)}
+nav .l{color:var(--mute);text-decoration:none;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+nav .btn{min-height:38px;font-size:13px;padding:0 16px}
+
+/* ---------- Das Rad ---------- */
+.wheel{position:relative;height:600vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(circle at 72% 50%,#3a1a12 0,transparent 46%),var(--bg)}
+.board{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);border-radius:50%;background:#1b120e center/cover no-repeat;box-shadow:0 40px 80px rgba(0,0,0,.6);will-change:transform}
+.panel{position:absolute;z-index:3;left:max(5vw,16px);top:50%;translate:0 -50%;width:min(420px,40vw)}
+.panel .no{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.panel .no b{font:800 15px Archivo,sans-serif;color:var(--red)}
+.panel h1{font-size:clamp(40px,5.4vw,78px)}
+.panel p{color:var(--mute);margin:14px 0 0;max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:6px;padding:4px 9px;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;opacity:0;translate:0 8px;transition:opacity .4s,translate .4s}
+.panel.in .chips li{opacity:1;translate:0 0}
+.all{margin-top:10px;font-size:12.5px;color:var(--mute)}
+.sizes{display:flex;gap:8px;margin-top:18px}
+.sizes button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
+.sizes button[aria-pressed=true]{border-color:var(--red);background:rgba(232,64,47,.14)}
+.buy{display:flex;align-items:center;gap:14px;margin-top:14px}
+.buy .pr{font:800 30px Archivo,sans-serif;font-variant-numeric:tabular-nums;min-width:92px}
+.buy .btn{flex:1}
+.dots{position:absolute;z-index:3;left:50%;bottom:22px;translate:-50% 0;display:flex;gap:7px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--red)}
+.hint{position:absolute;z-index:3;right:max(4vw,16px);bottom:20px}
+
+/* ---------- Bänder ---------- */
+.band{padding:clamp(70px,11vw,140px) max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+.oven{background:radial-gradient(circle at 78% 55%,#7a2412 0,transparent 42%),var(--bg2)}
+.oven .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.oven h2{font-size:clamp(38px,5.6vw,78px)}
+.oven p{color:var(--mute);max-width:44ch}
+.stats{display:flex;gap:34px;margin-top:26px}
+.stats b{display:block;font:800 clamp(34px,4.4vw,56px)/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.oven .ph{aspect-ratio:1;border-radius:50%;background:center/cover no-repeat #2a130c;box-shadow:0 0 120px rgba(232,64,47,.35)}
+.res .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.res h2{font-size:clamp(34px,4.6vw,62px)}
+.res p{color:var(--mute);max-width:40ch}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}
+label{display:grid;gap:5px;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+input,select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:15px Inter,sans-serif;width:100%}
+.wide{grid-column:1/-1}
+.ok{display:none;grid-column:1/-1;margin:0;background:rgba(232,64,47,.16);border:1px solid var(--red);border-radius:10px;padding:10px 12px;font-size:14px}
+.menu h2{font-size:clamp(34px,4.6vw,62px);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.g{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.g .th{width:46px;height:46px;border-radius:50%;background:center/cover no-repeat #1b120e}
+.g b{display:block;font-weight:600}
+.g span{display:block;color:var(--mute);font-size:13.5px}
+.g i{font-style:normal;font-variant-numeric:tabular-nums;font-weight:600}
+.info .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.info h3{font-size:22px;margin:8px 0 10px}
+.info p,.info td{color:var(--mute);margin:0}
+.info a{color:var(--ink)}
+table{border-collapse:collapse}td{padding:2px 14px 2px 0}
+footer{padding:26px max(5vw,16px) 110px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+/* Warenkorb-Leiste */
+.cart{position:fixed;z-index:30;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 140%;transition:translate .35s;display:flex;align-items:center;gap:14px;background:var(--ink);color:#1a100c;border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 14px 40px rgba(0,0,0,.5);font-weight:600;white-space:nowrap}
+.cart.on{translate:-50% 0}
+.cart small{font-weight:500;opacity:.7}
+
+@media(max-width:820px){
+ nav .l{display:none}
+ .stage{background:radial-gradient(circle at 50% 30%,#3a1a12 0,transparent 55%),var(--bg)}
+ .panel{left:16px;right:16px;width:auto;top:auto;bottom:44px;translate:none}
+ .panel h1{font-size:clamp(34px,10vw,48px)}
+ .panel p{margin-top:8px;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .chips{margin-top:10px}.sizes{margin-top:12px}.buy{margin-top:10px}
+ .hint{display:none}
+ body.hascart .panel{bottom:86px}
+ body.hascart .dots{display:none}
+ .oven .in,.res .in,.info .in,.grid{grid-template-columns:minmax(0,1fr)}
+ .oven .ph{max-width:300px;justify-self:center;order:-1}
+ form{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.chips li{transition:none}html{scroll-behavior:auto}}
+.qr{justify-self:center;display:grid;justify-items:center;gap:6px;background:#fff;color:#16100e;border-radius:22px;padding:22px 22px 18px;width:min(100%,300px);text-align:center}.qr .qrc{width:100%;aspect-ratio:1}.qr b{font:800 20px/1.1 Archivo,sans-serif;margin-top:6px}.qr .mono{color:#6b5f57}
+html.scad body>*:not(#scad){display:none!important}html.scad{overflow:hidden}#scad{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:24px;background:#120d0a;color:#f5ecdc;text-align:center;font:17px/1.6 Inter,system-ui,sans-serif}#scad div{max-width:520px}#scad small{letter-spacing:.24em;text-transform:uppercase;font-size:12px;color:#d2a95a}#scad h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:14px 0 16px}#scad p{margin:0 0 14px;color:#cfc2ad}#scad a{color:#fff}
+</style>
+</head>
+<body>
+<script>
+/* Bozza a tempo: dopo questa data la pagina mostra solo l'avviso di scadenza */
+(function(){var SCADE='2026-12-24';if(new Date()>new Date(SCADE+'T23:59:59')){document.documentElement.className+=' scad';var d=document.createElement('div');d.id='scad';d.innerHTML='<div><small>GT Solutions</small><h1>Questa bozza è scaduta</h1><p>Era una bozza a tempo, preparata per la Pizzeria La Colonna e rimasta online fino al 24.12.2026.</p><p>Vi interessa ancora? Scriveteci e la riapriamo:<br><a href="mailto:info@gastro-save.com">info@gastro-save.com</a> · <a href="https://wa.me/491715778053">WhatsApp +49 171 5778053</a></p></div>';document.body.insertBefore(d,document.body.firstChild);document.title='Bozza scaduta';}})();
+</script>
+
+<nav aria-label="Menu principale">
+ <a class="logo" href="#top">La Colonna</a>
+ <a class="l" href="#ofen">Il forno</a>
+ <a class="l" href="#karte">La carta</a>
+ <a class="l" href="#tisch">Menu QR</a>
+ <a class="btn js-order" href="#karte">Asporto</a>
+</nav>
+
+<section class="wheel" id="top" aria-label="La carta che gira">
+ <div class="stage" id="stage">
+  <div class="panel" id="panel" aria-live="polite"></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <span class="hint mono">Scorri · la carta gira</span>
+ </div>
+</section>
+
+<section class="band oven" id="ofen"><div class="in">
+ <div>
+  <span class="mono">— Il forno</span>
+  <h2>Più di novanta pizze.<br>Una per sera.</h2>
+  <p>Normale o maxi, con impasto classico, integrale o pinsa. Dalla Marinara alla Colonna, la carta è lunga: qui la trovate tutta, sempre aggiornata.</p>
+  <div class="stats"><div><b>90+</b><span class="mono">pizze in carta</span></div><div><b>2</b><span class="mono">misure: normale e maxi</span></div><div><b>3</b><span class="mono">impasti</span></div></div>
+ </div>
+ <div class="ph" id="ovenPh" role="img" aria-label="Pizza nel forno a legna"></div>
+</div></section>
+
+<section class="band res" id="tisch"><div class="in">
+ <div>
+  <span class="mono">— Il menu in un QR</span>
+  <h2>Inquadra.<br>La carta è qui.</h2>
+  <p>Lo stesso menu del sito, aperto con il telefono: sul tavolo, in vetrina, sul cartone della pizza. Quando cambia un prezzo si aggiorna una volta sola, senza ristampare niente.</p>
+  <p class="mono" style="margin-top:18px">Provate: inquadrate il codice con un altro telefono</p>
+ </div>
+ <div class="qr"><div class="qrc"><svg role="img" aria-label="Codice QR che apre la carta" width="100%" height="100%" version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM10,2H11V3H10zM12,2H13V3H12zM13,2H14V3H13zM16,2H17V3H16zM18,2H19V3H18zM19,2H20V3H19zM21,2H22V3H21zM22,2H23V3H22zM24,2H25V3H24zM27,2H28V3H27zM28,2H29V3H28zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM12,3H13V4H12zM13,3H14V4H13zM15,3H16V4H15zM19,3H20V4H19zM20,3H21V4H20zM21,3H22V4H21zM24,3H25V4H24zM27,3H28V4H27zM30,3H31V4H30zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM10,4H11V5H10zM12,4H13V5H12zM13,4H14V5H13zM15,4H16V5H15zM16,4H17V5H16zM20,4H21V5H20zM21,4H22V5H21zM23,4H24V5H23zM25,4H26V5H25zM26,4H27V5H26zM27,4H28V5H27zM28,4H29V5H28zM29,4H30V5H29zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM11,5H12V6H11zM14,5H15V6H14zM16,5H17V6H16zM17,5H18V6H17zM19,5H20V6H19zM20,5H21V6H20zM22,5H23V6H22zM23,5H24V6H23zM26,5H27V6H26zM27,5H28V6H27zM29,5H30V6H29zM30,5H31V6H30zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM13,6H14V7H13zM14,6H15V7H14zM18,6H19V7H18zM20,6H21V7H20zM21,6H22V7H21zM24,6H25V7H24zM26,6H27V7H26zM30,6H31V7H30zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM11,7H12V8H11zM14,7H15V8H14zM16,7H17V8H16zM17,7H18V8H17zM22,7H23V8H22zM23,7H24V8H23zM24,7H25V8H24zM25,7H26V8H25zM26,7H27V8H26zM27,7H28V8H27zM30,7H31V8H30zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM11,9H12V10H11zM17,9H18V10H17zM18,9H19V10H18zM19,9H20V10H19zM20,9H21V10H20zM21,9H22V10H21zM24,9H25V10H24zM27,9H28V10H27zM2,10H3V11H2zM5,10H6V11H5zM6,10H7V11H6zM7,10H8V11H7zM8,10H9V11H8zM9,10H10V11H9zM10,10H11V11H10zM12,10H13V11H12zM13,10H14V11H13zM21,10H22V11H21zM26,10H27V11H26zM28,10H29V11H28zM29,10H30V11H29zM30,10H31V11H30zM31,10H32V11H31zM34,10H35V11H34zM36,10H37V11H36zM37,10H38V11H37zM38,10H39V11H38zM3,11H4V12H3zM5,11H6V12H5zM7,11H8V12H7zM11,11H12V12H11zM12,11H13V12H12zM13,11H14V12H13zM14,11H15V12H14zM16,11H17V12H16zM18,11H19V12H18zM19,11H20V12H19zM20,11H21V12H20zM24,11H25V12H24zM25,11H26V12H25zM26,11H27V12H26zM28,11H29V12H28zM29,11H30V12H29zM30,11H31V12H30zM33,11H34V12H33zM34,11H35V12H34zM36,11H37V12H36zM37,11H38V12H37zM4,12H5V13H4zM7,12H8V13H7zM8,12H9V13H8zM9,12H10V13H9zM10,12H11V13H10zM11,12H12V13H11zM14,12H15V13H14zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM18,12H19V13H18zM21,12H22V13H21zM22,12H23V13H22zM23,12H24V13H23zM24,12H25V13H24zM25,12H26V13H25zM29,12H30V13H29zM30,12H31V13H30zM32,12H33V13H32zM33,12H34V13H33zM34,12H35V13H34zM36,12H37V13H36zM38,12H39V13H38zM2,13H3V14H2zM5,13H6V14H5zM10,13H11V14H10zM11,13H12V14H11zM13,13H14V14H13zM18,13H19V14H18zM19,13H20V14H19zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM30,13H31V14H30zM33,13H34V14H33zM35,13H36V14H35zM36,13H37V14H36zM37,13H38V14H37zM38,13H39V14H38zM2,14H3V15H2zM6,14H7V15H6zM8,14H9V15H8zM9,14H10V15H9zM10,14H11V15H10zM13,14H14V15H13zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM29,14H30V15H29zM32,14H33V15H32zM33,14H34V15H33zM35,14H36V15H35zM38,14H39V15H38zM4,15H5V16H4zM5,15H6V16H5zM6,15H7V16H6zM11,15H12V16H11zM12,15H13V16H12zM13,15H14V16H13zM17,15H18V16H17zM18,15H19V16H18zM20,15H21V16H20zM25,15H26V16H25zM26,15H27V16H26zM29,15H30V16H29zM30,15H31V16H30zM34,15H35V16H34zM35,15H36V16H35zM37,15H38V16H37zM2,16H3V17H2zM3,16H4V17H3zM5,16H6V17H5zM8,16H9V17H8zM9,16H10V17H9zM11,16H12V17H11zM13,16H14V17H13zM14,16H15V17H14zM15,16H16V17H15zM16,16H17V17H16zM17,16H18V17H17zM20,16H21V17H20zM21,16H22V17H21zM23,16H24V17H23zM24,16H25V17H24zM26,16H27V17H26zM28,16H29V17H28zM29,16H30V17H29zM30,16H31V17H30zM31,16H32V17H31zM34,16H35V17H34zM35,16H36V17H35zM36,16H37V17H36zM37,16H38V17H37zM38,16H39V17H38zM2,17H3V18H2zM4,17H5V18H4zM9,17H10V18H9zM10,17H11V18H10zM11,17H12V18H11zM12,17H13V18H12zM13,17H14V18H13zM15,17H16V18H15zM17,17H18V18H17zM18,17H19V18H18zM22,17H23V18H22zM26,17H27V18H26zM30,17H31V18H30zM31,17H32V18H31zM32,17H33V18H32zM33,17H34V18H33zM35,17H36V18H35zM36,17H37V18H36zM37,17H38V18H37zM2,18H3V19H2zM6,18H7V19H6zM8,18H9V19H8zM12,18H13V19H12zM15,18H16V19H15zM16,18H17V19H16zM17,18H18V19H17zM19,18H20V19H19zM20,18H21V19H20zM21,18H22V19H21zM24,18H25V19H24zM25,18H26V19H25zM26,18H27V19H26zM27,18H28V19H27zM29,18H30V19H29zM32,18H33V19H32zM36,18H37V19H36zM6,19H7V20H6zM7,19H8V20H7zM10,19H11V20H10zM14,19H15V20H14zM15,19H16V20H15zM16,19H17V20H16zM23,19H24V20H23zM26,19H27V20H26zM29,19H30V20H29zM31,19H32V20H31zM33,19H34V20H33zM36,19H37V20H36zM2,20H3V21H2zM3,20H4V21H3zM4,20H5V21H4zM5,20H6V21H5zM8,20H9V21H8zM9,20H10V21H9zM10,20H11V21H10zM12,20H13V21H12zM13,20H14V21H13zM14,20H15V21H14zM18,20H19V21H18zM19,20H20V21H19zM20,20H21V21H20zM21,20H22V21H21zM23,20H24V21H23zM24,20H25V21H24zM25,20H26V21H25zM28,20H29V21H28zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM33,20H34V21H33zM34,20H35V21H34zM36,20H37V21H36zM38,20H39V21H38zM4,21H5V22H4zM6,21H7V22H6zM7,21H8V22H7zM13,21H14V22H13zM14,21H15V22H14zM16,21H17V22H16zM17,21H18V22H17zM18,21H19V22H18zM21,21H22V22H21zM22,21H23V22H22zM24,21H25V22H24zM26,21H27V22H26zM27,21H28V22H27zM28,21H29V22H28zM30,21H31V22H30zM31,21H32V22H31zM32,21H33V22H32zM34,21H35V22H34zM35,21H36V22H35zM38,21H39V22H38zM3,22H4V23H3zM8,22H9V23H8zM9,22H10V23H9zM11,22H12V23H11zM13,22H14V23H13zM14,22H15V23H14zM19,22H20V23H19zM21,22H22V23H21zM24,22H25V23H24zM28,22H29V23H28zM31,22H32V23H31zM32,22H33V23H32zM33,22H34V23H33zM34,22H35V23H34zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM10,23H11V24H10zM12,23H13V24H12zM13,23H14V24H13zM14,23H15V24H14zM15,23H16V24H15zM16,23H17V24H16zM17,23H18V24H17zM19,23H20V24H19zM20,23H21V24H20zM21,23H22V24H21zM24,23H25V24H24zM25,23H26V24H25zM26,23H27V24H26zM27,23H28V24H27zM28,23H29V24H28zM29,23H30V24H29zM31,23H32V24H31zM34,23H35V24H34zM36,23H37V24H36zM2,24H3V25H2zM4,24H5V25H4zM8,24H9V25H8zM9,24H10V25H9zM10,24H11V25H10zM11,24H12V25H11zM12,24H13V25H12zM14,24H15V25H14zM16,24H17V25H16zM17,24H18V25H17zM18,24H19V25H18zM22,24H23V25H22zM25,24H26V25H25zM29,24H30V25H29zM30,24H31V25H30zM33,24H34V25H33zM35,24H36V25H35zM38,24H39V25H38zM2,25H3V26H2zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM6,25H7V26H6zM9,25H10V26H9zM11,25H12V26H11zM13,25H14V26H13zM14,25H15V26H14zM18,25H19V26H18zM20,25H21V26H20zM22,25H23V26H22zM24,25H25V26H24zM25,25H26V26H25zM26,25H27V26H26zM33,25H34V26H33zM34,25H35V26H34zM35,25H36V26H35zM36,25H37V26H36zM37,25H38V26H37zM2,26H3V27H2zM4,26H5V27H4zM5,26H6V27H5zM7,26H8V27H7zM8,26H9V27H8zM9,26H10V27H9zM16,26H17V27H16zM17,26H18V27H17zM19,26H20V27H19zM21,26H22V27H21zM22,26H23V27H22zM25,26H26V27H25zM26,26H27V27H26zM29,26H30V27H29zM30,26H31V27H30zM32,26H33V27H32zM33,26H34V27H33zM37,26H38V27H37zM38,26H39V27H38zM2,27H3V28H2zM3,27H4V28H3zM4,27H5V28H4zM9,27H10V28H9zM10,27H11V28H10zM11,27H12V28H11zM13,27H14V28H13zM15,27H16V28H15zM19,27H20V28H19zM20,27H21V28H20zM21,27H22V28H21zM23,27H24V28H23zM24,27H25V28H24zM25,27H26V28H25zM27,27H28V28H27zM28,27H29V28H28zM29,27H30V28H29zM30,27H31V28H30zM31,27H32V28H31zM34,27H35V28H34zM35,27H36V28H35zM2,28H3V29H2zM3,28H4V29H3zM4,28H5V29H4zM6,28H7V29H6zM8,28H9V29H8zM9,28H10V29H9zM10,28H11V29H10zM13,28H14V29H13zM14,28H15V29H14zM15,28H16V29H15zM16,28H17V29H16zM17,28H18V29H17zM19,28H20V29H19zM26,28H27V29H26zM27,28H28V29H27zM28,28H29V29H28zM29,28H30V29H29zM31,28H32V29H31zM32,28H33V29H32zM35,28H36V29H35zM37,28H38V29H37zM38,28H39V29H38zM2,29H3V30H2zM5,29H6V30H5zM6,29H7V30H6zM12,29H13V30H12zM15,29H16V30H15zM18,29H19V30H18zM21,29H22V30H21zM24,29H25V30H24zM25,29H26V30H25zM29,29H30V30H29zM31,29H32V30H31zM32,29H33V30H32zM33,29H34V30H33zM35,29H36V30H35zM36,29H37V30H36zM38,29H39V30H38zM2,30H3V31H2zM4,30H5V31H4zM8,30H9V31H8zM9,30H10V31H9zM15,30H16V31H15zM17,30H18V31H17zM20,30H21V31H20zM21,30H22V31H21zM24,30H25V31H24zM26,30H27V31H26zM27,30H28V31H27zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM35,30H36V31H35zM36,30H37V31H36zM37,30H38V31H37zM10,31H11V32H10zM11,31H12V32H11zM14,31H15V32H14zM17,31H18V32H17zM19,31H20V32H19zM20,31H21V32H20zM21,31H22V32H21zM22,31H23V32H22zM24,31H25V32H24zM27,31H28V32H27zM28,31H29V32H28zM30,31H31V32H30zM34,31H35V32H34zM36,31H37V32H36zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM10,32H11V33H10zM11,32H12V33H11zM12,32H13V33H12zM13,32H14V33H13zM16,32H17V33H16zM17,32H18V33H17zM19,32H20V33H19zM20,32H21V33H20zM21,32H22V33H21zM23,32H24V33H23zM25,32H26V33H25zM26,32H27V33H26zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM38,32H39V33H38zM2,33H3V34H2zM8,33H9V34H8zM10,33H11V34H10zM11,33H12V34H11zM13,33H14V34H13zM14,33H15V34H14zM16,33H17V34H16zM17,33H18V34H17zM18,33H19V34H18zM21,33H22V34H21zM22,33H23V34H22zM25,33H26V34H25zM26,33H27V34H26zM27,33H28V34H27zM29,33H30V34H29zM30,33H31V34H30zM34,33H35V34H34zM38,33H39V34H38zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM12,34H13V35H12zM13,34H14V35H13zM15,34H16V35H15zM17,34H18V35H17zM18,34H19V35H18zM20,34H21V35H20zM25,34H26V35H25zM26,34H27V35H26zM28,34H29V35H28zM29,34H30V35H29zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM37,34H38V35H37zM38,34H39V35H38zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM10,35H11V36H10zM11,35H12V36H11zM12,35H13V36H12zM13,35H14V36H13zM14,35H15V36H14zM16,35H17V36H16zM19,35H20V36H19zM22,35H23V36H22zM24,35H25V36H24zM25,35H26V36H25zM27,35H28V36H27zM28,35H29V36H28zM29,35H30V36H29zM31,35H32V36H31zM32,35H33V36H32zM35,35H36V36H35zM36,35H37V36H36zM38,35H39V36H38zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM11,36H12V37H11zM12,36H13V37H12zM14,36H15V37H14zM15,36H16V37H15zM24,36H25V37H24zM25,36H26V37H25zM26,36H27V37H26zM27,36H28V37H27zM28,36H29V37H28zM29,36H30V37H29zM34,36H35V37H34zM38,36H39V37H38zM2,37H3V38H2zM8,37H9V38H8zM11,37H12V38H11zM13,37H14V38H13zM15,37H16V38H15zM16,37H17V38H16zM17,37H18V38H17zM19,37H20V38H19zM22,37H23V38H22zM31,37H32V38H31zM32,37H33V38H32zM34,37H35V38H34zM36,37H37V38H36zM37,37H38V38H37zM38,37H39V38H38zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM12,38H13V39H12zM14,38H15V39H14zM16,38H17V39H16zM18,38H19V39H18zM21,38H22V39H21zM22,38H23V39H22zM29,38H30V39H29zM30,38H31V39H30zM33,38H34V39H33zM35,38H36V39H35zM38,38H39V39H38z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div><b>La Colonna</b><span class="mono">Il nostro menu</span></div>
+</div></section>
+
+<section class="band menu" id="karte"><div class="in">
+ <span class="mono">— La carta</span>
+ <h2>Una parte della carta.</h2>
+ <div class="grid" id="grid"></div>
+ <p style="margin-top:28px"><a class="btn js-order" href="#karte">Ordina per asporto</a></p>
+ 
+</div></section>
+
+<section class="band info" id="kontakt"><div class="in">
+ <div><span class="mono">Indirizzo</span><h3>La Colonna</h3><p>Via Busto Arsizio 29<br>20038 Busto Garolfo<br><br>Telefono <a href="tel:+390331536125">0331 536125</a></p></div>
+ <div><span class="mono">Orari</span><h3>Vi aspettiamo</h3><table class="hours"><tr><td>La sera</td><td>18:00–21:30</td></tr></table><p style="margin-top:10px">Giorno di chiusura e ferie li inseriamo secondo le vostre indicazioni.</p></div>
+ <div><span class="mono">Asporto e consegna</span><h3>A casa o al banco</h3><p>Ordinate online dalla carta e passate a ritirare all’ora che preferite. Consegniamo a Busto Garolfo, Olcella, Dairago e dintorni.</p></div>
+</div></section>
+
+<footer><span>La Colonna · Via Busto Arsizio 29 · 20038 Busto Garolfo · Bozza: una parte della carta, con i prezzi ripresi dal vostro volantino su Instagram, da confermare · immagini di esempio</span><span>Bozza di GT Solutions, online fino al 24.12.2026 · Asporto con GastroLive (app di prova, non collegata al locale) · Immagini: esempi, generate con IA</span></footer>
+
+<div class="cart" id="cart" role="status"><span id="cartTxt"></span><a class="btn js-order" href="#karte">Ordina per asporto</a></div>
+
+<script>
+{
+ /* Link ordini: vuoto = i pulsanti portano alla carta */
+ const BESTELL_URL = 'https://gastro-save.com/app/r/chebello';
+ const order = () => document.querySelectorAll('.js-order').forEach(a => { if (BESTELL_URL) { a.href = BESTELL_URL; a.target = '_blank'; a.rel = 'noopener'; } });
+
+ /* Personalisierung per Link: ?n=Name&o=Ort&s=Straße&p=PLZ Ort&t=Telefon (nichts wird gespeichert) */
+ const Q = new URLSearchParams(location.search), DEF = "La Colonna";
+ const clean = v => (v || '').replace(/[<>]/g, '').trim().slice(0, 60);
+ const NAME = clean(Q.get('n')) || DEF, ORT = clean(Q.get('o')) || 'Città', STR = clean(Q.get('s')), PLZ = clean(Q.get('p')), TEL = clean(Q.get('t'));
+ if (NAME !== DEF || ORT !== 'Città' || STR || PLZ || TEL) {
+  const sw = [['Pagina di esempio: nome, carta e prezzi sono esempi', 'Bozza: carta, prezzi e immagini sono esempi'], ['Pagina di esempio di GT Solutions', 'Bozza di GT Solutions'], [DEF, NAME]];
+  if (STR) sw.push(['Via Esempio 1', STR]); if (PLZ) sw.push(['20100 Città', PLZ]); sw.push(['Città', ORT]); if (TEL) sw.push(['02 0000000', TEL]);
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  nodes.forEach(n => { if (n.parentElement.closest('script,style')) return; let t = n.nodeValue; sw.forEach(([a, b]) => { t = t.split(a).join(b); }); if (t !== n.nodeValue) n.nodeValue = t; });
+  document.title = NAME + ' – Bozza';
+  const hr = document.querySelector('table.hours'); if (hr) { const n = document.createElement('p'); n.textContent = 'Gli orari li inseriamo secondo le Sue indicazioni.'; hr.replaceWith(n); }
+  if (TEL) document.querySelectorAll('a[href^="tel:"]').forEach(a => a.href = 'tel:' + TEL.replace(/[^0-9+]/g, ''));
+ }
+
+ /* Beispielbilder (KI, Higgsfield) – später durch echte Fotos ersetzen */
+ const B = 'https://d8j0ntlcm91z4.cloudfront.net/user_3FGw5P8xBkfK8p8SNSjW3qLp5wy/';
+ const IMG = ['hf_20261123_211854_51e8c903-d344-4d8d-ba73-6040064e26a5.png','hf_20261123_211856_6ae57aa0-301b-4ab6-b98e-1ce1d43f6be3.png','hf_20261123_211854_0fbe0b8e-276a-4a3c-8c6c-aa4485564627.png','hf_20261123_211855_f83d9f1a-de19-4e5d-9292-584fd219f491.png','hf_20261123_211858_c9f9459b-896f-454b-9d4d-5b84d7b13e40.png'].map(x => B + x), OVEN = B + 'hf_20261121_194023_0de893a6-4f50-4b44-a91d-459eacf404ac.png';
+ const P = [
+  {n:'Marinara', d:'La più semplice: pomodoro, aglio e olio. Senza formaggio, e non le manca niente.', z:['Pomodoro','Aglio','Olio'], a:'glutine', p:4.5, m:0, tag:'Classica'},
+  {n:'Margherita', d:'Pomodoro e mozzarella. Quella da cui si riconosce una pizzeria.', z:['Pomodoro','Mozzarella'], a:'glutine, latte', p:5, m:12, tag:'Classica'},
+  {n:'Burrata', d:'Pomodoro, mozzarella e una burratina, con crudo, rucola, pomodorini e grana.', z:['Burratina','Prosciutto crudo','Rucola','Pomodorini e grana'], a:'glutine, latte', p:9, m:22, tag:'Speciale'},
+  {n:'Monte Bianco', d:'Pomodoro, mozzarella e funghi porcini. Il profumo arriva prima di lei.', z:['Pomodoro','Mozzarella','Funghi porcini'], a:'glutine, latte', p:7, m:18, tag:'Speciale'},
+  {n:'Diavola', d:'Pomodoro, mozzarella e salame piccante. Per chi la vuole decisa.', z:['Pomodoro','Mozzarella','Salame piccante'], a:'glutine, latte', p:6, m:16, tag:'Piccante'}
+ ];
+ const N = P.length, eur = v => v.toFixed(2).replace('.', ',') + ' €', $ = id => document.getElementById(id);
+ const stage = $('stage'), panel = $('panel'), wheel = document.querySelector('.wheel');
+ const boards = P.map((x, i) => { const b = document.createElement('div'); b.className = 'board'; b.style.backgroundImage = `url('${IMG[i]}')`; b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'Pizza ' + x.n); stage.prepend(b); return b; });
+ $('dots').innerHTML = P.map(() => '<i></i>').join(''); const dots = [...$('dots').children];
+ let cur = -1, big = false; const cart = [];
+ const price = () => big && P[cur].m ? P[cur].m : P[cur].p;
+ const drawPrice = () => { panel.querySelector('.pr').textContent = eur(price()); panel.querySelectorAll('.sizes button').forEach((b, k) => b.setAttribute('aria-pressed', String(!!k === big))); };
+ const setPizza = i => { if (i === cur) return; cur = i; const x = P[i];
+  panel.classList.remove('in');
+  panel.innerHTML = `<div class="no"><b>0${i + 1} / 0${N}</b><span class="mono">${x.tag}</span></div><h1>${x.n}</h1><p>${x.d}</p>
+   <ul class="chips">${x.z.map((z, k) => `<li style="transition-delay:${k * 70}ms">${z}</li>`).join('')}</ul>
+   <div class="all">Allergeni: ${x.a}</div>
+   ${x.m ? `<div class="sizes" role="group" aria-label="Misura"><button type="button">Normale</button><button type="button">Maxi</button></div>` : ``}
+   <div class="buy"><span class="pr"></span><button class="btn" type="button" id="add">Aggiungi</button></div>`;
+  drawPrice(); dots.forEach((d, k) => d.classList.toggle('on', k === i));
+  requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('in'))); };
+ panel.addEventListener('click', e => { const s = e.target.closest('.sizes button'); if (s) { big = s !== panel.querySelector('.sizes button'); drawPrice(); return; }
+  if (e.target.closest('#add')) { cart.push(price()); const sum = cart.reduce((a, b) => a + b, 0);
+   $('cartTxt').innerHTML = `${cart.length} nel carrello <small>· ${eur(sum)}</small>`; $('cart').classList.add('on'); document.body.classList.add('hascart'); } });
+
+ /* Karte unten */
+ const more = [['Colonna','Pomodoro, mozzarella, prosciutto crudo, rucola, grana · maxi 18,00 €',7,-1],['Funghi','Pomodoro, mozzarella, funghi · maxi 15,00 €',5.5,-1],['Napoli','Pomodoro, mozzarella, acciughe, origano · maxi 16,00 €',6,-1],['Prosciutto e funghi','Pomodoro, mozzarella, prosciutto cotto, funghi · maxi 17,00 €',6.5,-1],['Parmigiana','Pomodoro, mozzarella, melanzane, grana · maxi 17,00 €',6.5,-1],['Quattro stagioni','Pomodoro, mozzarella, funghi, olive, prosciutto cotto, carciofi · maxi 18,00 €',7,-1],['Quattro formaggi','Pomodoro, mozzarella, zola, brie, scamorza · maxi 18,00 €',7,-1],['Friarielli e salsiccia','Pomodoro, mozzarella, friarielli, salsiccia · maxi 18,00 €',7,-1],['Capricciosa','Pomodoro, mozzarella, prosciutto, funghi, olive, carciofi, acciughe, capperi · maxi 19,00 €',7.5,-1],['Bresaola','Pomodoro, mozzarella, bresaola, rucola, grana · maxi 19,00 €',7.5,-1],['Impasto integrale','In aggiunta',1,-1],['Pinsa','In aggiunta al costo della pizza',1,-1]];
+ $('grid').innerHTML = P.map((x, i) => [x.n, x.z.join(', '), x.p, i]).concat(more).map(([n, d, p, k]) => `<div class="g"><div class="th"${k >= 0 ? ` style="background-image:url('${IMG[k]}')"` : ''}></div><div><b>${n}</b><span>${d}</span></div><i>${eur(p)}</i></div>`).join('');
+ $('ovenPh').style.backgroundImage = `url('${OVEN}')`;
+ order();
+
+ /* Das Rad: Scrollen dreht die Karte */
+ const still = matchMedia('(prefers-reduced-motion: reduce)').matches, STEP = 360 / N;
+ const ease = f => f < .28 ? 0 : f > .72 ? 1 : (t => t * t * (3 - 2 * t))((f - .28) / .44);
+ const frame = () => {
+  const r = wheel.getBoundingClientRect(), W = innerWidth, H = stage.clientHeight, mob = W <= 820;
+  const p = Math.min(.9999, Math.max(0, -r.top / (r.height - H))) * N, i = Math.floor(p);
+  const pos = i < N - 1 ? i + (still ? Math.round(p - i) : ease(p - i)) : N - 1;
+  setPizza(Math.min(N - 1, Math.round(pos)));
+  const sz = mob ? Math.min(W * .86, H * .42) : Math.min(H * .66, W * .42), R = sz * 1.18;
+  /* Brennpunkt und Radmitte: am Handy liegt die Mitte über dem Bild, am Bildschirm rechts davon */
+  const fx = mob ? W / 2 : W * .7, fy = mob ? 74 + sz / 2 : H / 2, cx = mob ? fx : fx + R, cy = mob ? fy - R : fy, a0 = mob ? 90 : 180;
+  boards.forEach((b, k) => { const a = (a0 + (k - pos) * STEP * (mob ? -1 : 1)) * Math.PI / 180;
+   b.style.setProperty('--sz', sz + 'px');
+   b.style.transform = `translate(${cx + R * Math.cos(a)}px, ${cy + R * Math.sin(a)}px) rotate(${(k - pos) * 150}deg)`;
+   b.style.opacity = Math.abs(k - pos) > 1.6 ? 0 : 1; });
+ };
+ let tick = false;
+ addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { frame(); tick = false; }); } }, {passive: true});
+ addEventListener('resize', frame); frame();
+}
+</script>
+</body>
+</html>

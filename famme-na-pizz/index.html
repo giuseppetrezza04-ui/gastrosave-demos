@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Famme’ na pizz’ – Bozza del sito</title>
+<meta property="og:title" content="Famme’ na pizz’ – Bozza del sito, di GT Solutions">
+<meta property="og:description" content="La classica pizza napoletana dal forno a legna: la carta che gira, asporto e menu con il QR.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e0a09;--bg2:#17100e;--ink:#f6efe6;--mute:#a79a8f;--red:#e8402f;--line:rgba(246,239,230,.14)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:82%;font-weight:800;letter-spacing:-.015em;line-height:.98;margin:0;text-wrap:balance}
+.mono{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+nav{position:fixed;z-index:20;inset:0 0 auto 0;display:flex;align-items:center;gap:22px;padding:14px max(4vw,16px);background:linear-gradient(var(--bg),rgba(14,10,9,0))}
+nav .logo{display:flex;align-items:center;gap:9px;font:800 17px Archivo,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;margin-right:auto}
+nav .logo::before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--red)}
+nav .l{color:var(--mute);text-decoration:none;font:500 11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+nav .btn{min-height:38px;font-size:13px;padding:0 16px}
+
+/* ---------- Das Rad ---------- */
+.wheel{position:relative;height:600vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(circle at 72% 50%,#3a1a12 0,transparent 46%),var(--bg)}
+.board{position:absolute;left:0;top:0;width:var(--sz);height:var(--sz);margin:calc(var(--sz)/-2) 0 0 calc(var(--sz)/-2);border-radius:50%;background:#1b120e center/cover no-repeat;box-shadow:0 40px 80px rgba(0,0,0,.6);will-change:transform}
+.panel{position:absolute;z-index:3;left:max(5vw,16px);top:50%;translate:0 -50%;width:min(420px,40vw)}
+.panel .no{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.panel .no b{font:800 15px Archivo,sans-serif;color:var(--red)}
+.panel h1{font-size:clamp(40px,5.4vw,78px)}
+.panel p{color:var(--mute);margin:14px 0 0;max-width:36ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:6px;padding:4px 9px;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;opacity:0;translate:0 8px;transition:opacity .4s,translate .4s}
+.panel.in .chips li{opacity:1;translate:0 0}
+.all{margin-top:10px;font-size:12.5px;color:var(--mute)}
+.sizes{display:flex;gap:8px;margin-top:18px}
+.sizes button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
+.sizes button[aria-pressed=true]{border-color:var(--red);background:rgba(232,64,47,.14)}
+.buy{display:flex;align-items:center;gap:14px;margin-top:14px}
+.buy .pr{font:800 30px Archivo,sans-serif;font-variant-numeric:tabular-nums;min-width:92px}
+.buy .btn{flex:1}
+.dots{position:absolute;z-index:3;left:50%;bottom:22px;translate:-50% 0;display:flex;gap:7px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--red)}
+.hint{position:absolute;z-index:3;right:max(4vw,16px);bottom:20px}
+
+/* ---------- Bänder ---------- */
+.band{padding:clamp(70px,11vw,140px) max(5vw,16px)}
+.in{max-width:1100px;margin:0 auto}
+.oven{background:radial-gradient(circle at 78% 55%,#7a2412 0,transparent 42%),var(--bg2)}
+.oven .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.oven h2{font-size:clamp(38px,5.6vw,78px)}
+.oven p{color:var(--mute);max-width:44ch}
+.stats{display:flex;gap:34px;margin-top:26px}
+.stats b{display:block;font:800 clamp(34px,4.4vw,56px)/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.oven .ph{aspect-ratio:1;border-radius:50%;background:center/cover no-repeat #2a130c;box-shadow:0 0 120px rgba(232,64,47,.35)}
+.res .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.res h2{font-size:clamp(34px,4.6vw,62px)}
+.res p{color:var(--mute);max-width:40ch}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}
+label{display:grid;gap:5px;font:500 10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+input,select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font:15px Inter,sans-serif;width:100%}
+.wide{grid-column:1/-1}
+.ok{display:none;grid-column:1/-1;margin:0;background:rgba(232,64,47,.16);border:1px solid var(--red);border-radius:10px;padding:10px 12px;font-size:14px}
+.menu h2{font-size:clamp(34px,4.6vw,62px);margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.g{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.g .th{width:46px;height:46px;border-radius:50%;background:center/cover no-repeat #1b120e}
+.g b{display:block;font-weight:600}
+.g span{display:block;color:var(--mute);font-size:13.5px}
+.g i{font-style:normal;font-variant-numeric:tabular-nums;font-weight:600}
+.info .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.info h3{font-size:22px;margin:8px 0 10px}
+.info p,.info td{color:var(--mute);margin:0}
+.info a{color:var(--ink)}
+table{border-collapse:collapse}td{padding:2px 14px 2px 0}
+footer{padding:26px max(5vw,16px) 110px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+/* Warenkorb-Leiste */
+.cart{position:fixed;z-index:30;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));translate:-50% 140%;transition:translate .35s;display:flex;align-items:center;gap:14px;background:var(--ink);color:#1a100c;border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 14px 40px rgba(0,0,0,.5);font-weight:600;white-space:nowrap}
+.cart.on{translate:-50% 0}
+.cart small{font-weight:500;opacity:.7}
+
+@media(max-width:820px){
+ nav .l{display:none}
+ .stage{background:radial-gradient(circle at 50% 30%,#3a1a12 0,transparent 55%),var(--bg)}
+ .panel{left:16px;right:16px;width:auto;top:auto;bottom:44px;translate:none}
+ .panel h1{font-size:clamp(34px,10vw,48px)}
+ .panel p{margin-top:8px;font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .chips{margin-top:10px}.sizes{margin-top:12px}.buy{margin-top:10px}
+ .hint{display:none}
+ body.hascart .panel{bottom:86px}
+ body.hascart .dots{display:none}
+ .oven .in,.res .in,.info .in,.grid{grid-template-columns:minmax(0,1fr)}
+ .oven .ph{max-width:300px;justify-self:center;order:-1}
+ form{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.chips li{transition:none}html{scroll-behavior:auto}}
+.qr{justify-self:center;display:grid;justify-items:center;gap:6px;background:#fff;color:#16100e;border-radius:22px;padding:22px 22px 18px;width:min(100%,300px);text-align:center}.qr .qrc{width:100%;aspect-ratio:1}.qr b{font:800 20px/1.1 Archivo,sans-serif;margin-top:6px}.qr .mono{color:#6b5f57}
+</style>
+</head>
+<body>
+<nav aria-label="Menu principale">
+ <a class="logo" href="#top">Famme’ na pizz’</a>
+ <a class="l" href="#ofen">Il forno</a>
+ <a class="l" href="#karte">La carta</a>
+ <a class="l" href="#tisch">Menu QR</a>
+ <a class="btn js-order" href="#karte">Asporto</a>
+</nav>
+
+<section class="wheel" id="top" aria-label="La carta che gira">
+ <div class="stage" id="stage">
+  <div class="panel" id="panel" aria-live="polite"></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+  <span class="hint mono">Scorri · la carta gira</span>
+ </div>
+</section>
+
+<section class="band oven" id="ofen"><div class="in">
+ <div>
+  <span class="mono">— Il forno</span>
+  <h2>La classica napoletana.<br>Forno a legna.</h2>
+  <p>L’impasto riposa due giorni, il forno è acceso dal mattino. A 450 gradi il cornicione si gonfia e il centro resta morbido: dopo novanta secondi la pizza è sul tagliere.</p>
+  <div class="stats"><div><b>450°</b><span class="mono">nel forno</span></div><div><b>90</b><span class="mono">secondi</span></div><div><b>48</b><span class="mono">ore di lievitazione</span></div></div>
+ </div>
+ <div class="ph" id="ovenPh" role="img" aria-label="Pizza nel forno a legna"></div>
+</div></section>
+
+<section class="band res" id="tisch"><div class="in">
+ <div>
+  <span class="mono">— Il menu in un QR</span>
+  <h2>Inquadra.<br>La carta è qui.</h2>
+  <p>Lo stesso menu del sito, aperto con il telefono: sul tavolo, in vetrina, sul cartone della pizza. Quando cambia un prezzo si aggiorna una volta sola, senza ristampare niente.</p>
+  <p class="mono" style="margin-top:18px">Provate: inquadrate il codice con un altro telefono</p>
+ </div>
+ <div class="qr"><div class="qrc"><svg role="img" aria-label="Codice QR che apre la carta" width="100%" height="100%" version="1.1" viewBox="0 0 41 41" xmlns="http://www.w3.org/2000/svg"><path d="M2,2H3V3H2zM3,2H4V3H3zM4,2H5V3H4zM5,2H6V3H5zM6,2H7V3H6zM7,2H8V3H7zM8,2H9V3H8zM11,2H12V3H11zM12,2H13V3H12zM14,2H15V3H14zM17,2H18V3H17zM20,2H21V3H20zM23,2H24V3H23zM25,2H26V3H25zM28,2H29V3H28zM29,2H30V3H29zM32,2H33V3H32zM33,2H34V3H33zM34,2H35V3H34zM35,2H36V3H35zM36,2H37V3H36zM37,2H38V3H37zM38,2H39V3H38zM2,3H3V4H2zM8,3H9V4H8zM10,3H11V4H10zM13,3H14V4H13zM14,3H15V4H14zM23,3H24V4H23zM24,3H25V4H24zM25,3H26V4H25zM27,3H28V4H27zM28,3H29V4H28zM29,3H30V4H29zM30,3H31V4H30zM32,3H33V4H32zM38,3H39V4H38zM2,4H3V5H2zM4,4H5V5H4zM5,4H6V5H5zM6,4H7V5H6zM8,4H9V5H8zM12,4H13V5H12zM14,4H15V5H14zM15,4H16V5H15zM16,4H17V5H16zM17,4H18V5H17zM20,4H21V5H20zM21,4H22V5H21zM25,4H26V5H25zM26,4H27V5H26zM32,4H33V5H32zM34,4H35V5H34zM35,4H36V5H35zM36,4H37V5H36zM38,4H39V5H38zM2,5H3V6H2zM4,5H5V6H4zM5,5H6V6H5zM6,5H7V6H6zM8,5H9V6H8zM11,5H12V6H11zM12,5H13V6H12zM15,5H16V6H15zM17,5H18V6H17zM24,5H25V6H24zM28,5H29V6H28zM32,5H33V6H32zM34,5H35V6H34zM35,5H36V6H35zM36,5H37V6H36zM38,5H39V6H38zM2,6H3V7H2zM4,6H5V7H4zM5,6H6V7H5zM6,6H7V7H6zM8,6H9V7H8zM10,6H11V7H10zM12,6H13V7H12zM14,6H15V7H14zM15,6H16V7H15zM17,6H18V7H17zM20,6H21V7H20zM21,6H22V7H21zM23,6H24V7H23zM25,6H26V7H25zM26,6H27V7H26zM27,6H28V7H27zM29,6H30V7H29zM32,6H33V7H32zM34,6H35V7H34zM35,6H36V7H35zM36,6H37V7H36zM38,6H39V7H38zM2,7H3V8H2zM8,7H9V8H8zM11,7H12V8H11zM14,7H15V8H14zM16,7H17V8H16zM18,7H19V8H18zM19,7H20V8H19zM21,7H22V8H21zM22,7H23V8H22zM25,7H26V8H25zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM32,7H33V8H32zM38,7H39V8H38zM2,8H3V9H2zM3,8H4V9H3zM4,8H5V9H4zM5,8H6V9H5zM6,8H7V9H6zM7,8H8V9H7zM8,8H9V9H8zM10,8H11V9H10zM12,8H13V9H12zM14,8H15V9H14zM16,8H17V9H16zM18,8H19V9H18zM20,8H21V9H20zM22,8H23V9H22zM24,8H25V9H24zM26,8H27V9H26zM28,8H29V9H28zM30,8H31V9H30zM32,8H33V9H32zM33,8H34V9H33zM34,8H35V9H34zM35,8H36V9H35zM36,8H37V9H36zM37,8H38V9H37zM38,8H39V9H38zM14,9H15V10H14zM15,9H16V10H15zM19,9H20V10H19zM20,9H21V10H20zM21,9H22V10H21zM22,9H23V10H22zM23,9H24V10H23zM25,9H26V10H25zM26,9H27V10H26zM27,9H28V10H27zM28,9H29V10H28zM29,9H30V10H29zM2,10H3V11H2zM4,10H5V11H4zM6,10H7V11H6zM8,10H9V11H8zM11,10H12V11H11zM13,10H14V11H13zM15,10H16V11H15zM16,10H17V11H16zM18,10H19V11H18zM20,10H21V11H20zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM27,10H28V11H27zM30,10H31V11H30zM34,10H35V11H34zM37,10H38V11H37zM4,11H5V12H4zM6,11H7V12H6zM10,11H11V12H10zM12,11H13V12H12zM17,11H18V12H17zM18,11H19V12H18zM20,11H21V12H20zM21,11H22V12H21zM23,11H24V12H23zM26,11H27V12H26zM27,11H28V12H27zM30,11H31V12H30zM31,11H32V12H31zM32,11H33V12H32zM35,11H36V12H35zM38,11H39V12H38zM3,12H4V13H3zM5,12H6V13H5zM6,12H7V13H6zM8,12H9V13H8zM12,12H13V13H12zM16,12H17V13H16zM17,12H18V13H17zM18,12H19V13H18zM19,12H20V13H19zM31,12H32V13H31zM32,12H33V13H32zM33,12H34V13H33zM34,12H35V13H34zM35,12H36V13H35zM37,12H38V13H37zM38,12H39V13H38zM3,13H4V14H3zM4,13H5V14H4zM5,13H6V14H5zM6,13H7V14H6zM7,13H8V14H7zM9,13H10V14H9zM10,13H11V14H10zM12,13H13V14H12zM15,13H16V14H15zM18,13H19V14H18zM19,13H20V14H19zM21,13H22V14H21zM22,13H23V14H22zM23,13H24V14H23zM24,13H25V14H24zM25,13H26V14H25zM27,13H28V14H27zM29,13H30V14H29zM32,13H33V14H32zM37,13H38V14H37zM7,14H8V15H7zM8,14H9V15H8zM12,14H13V15H12zM13,14H14V15H13zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM19,14H20V15H19zM23,14H24V15H23zM25,14H26V15H25zM27,14H28V15H27zM31,14H32V15H31zM32,14H33V15H32zM37,14H38V15H37zM38,14H39V15H38zM4,15H5V16H4zM5,15H6V16H5zM6,15H7V16H6zM7,15H8V16H7zM10,15H11V16H10zM13,15H14V16H13zM15,15H16V16H15zM16,15H17V16H16zM18,15H19V16H18zM22,15H23V16H22zM27,15H28V16H27zM28,15H29V16H28zM30,15H31V16H30zM31,15H32V16H31zM32,15H33V16H32zM38,15H39V16H38zM3,16H4V17H3zM5,16H6V17H5zM6,16H7V17H6zM8,16H9V17H8zM10,16H11V17H10zM15,16H16V17H15zM19,16H20V17H19zM22,16H23V17H22zM23,16H24V17H23zM26,16H27V17H26zM30,16H31V17H30zM31,16H32V17H31zM33,16H34V17H33zM36,16H37V17H36zM37,16H38V17H37zM38,16H39V17H38zM2,17H3V18H2zM3,17H4V18H3zM4,17H5V18H4zM6,17H7V18H6zM9,17H10V18H9zM12,17H13V18H12zM13,17H14V18H13zM15,17H16V18H15zM21,17H22V18H21zM23,17H24V18H23zM24,17H25V18H24zM25,17H26V18H25zM27,17H28V18H27zM28,17H29V18H28zM29,17H30V18H29zM34,17H35V18H34zM38,17H39V18H38zM6,18H7V19H6zM7,18H8V19H7zM8,18H9V19H8zM10,18H11V19H10zM11,18H12V19H11zM14,18H15V19H14zM16,18H17V19H16zM21,18H22V19H21zM22,18H23V19H22zM23,18H24V19H23zM24,18H25V19H24zM26,18H27V19H26zM27,18H28V19H27zM28,18H29V19H28zM30,18H31V19H30zM31,18H32V19H31zM32,18H33V19H32zM35,18H36V19H35zM37,18H38V19H37zM2,19H3V20H2zM4,19H5V20H4zM10,19H11V20H10zM13,19H14V20H13zM15,19H16V20H15zM17,19H18V20H17zM22,19H23V20H22zM26,19H27V20H26zM27,19H28V20H27zM30,19H31V20H30zM31,19H32V20H31zM32,19H33V20H32zM35,19H36V20H35zM38,19H39V20H38zM2,20H3V21H2zM3,20H4V21H3zM5,20H6V21H5zM8,20H9V21H8zM10,20H11V21H10zM12,20H13V21H12zM13,20H14V21H13zM15,20H16V21H15zM16,20H17V21H16zM20,20H21V21H20zM22,20H23V21H22zM24,20H25V21H24zM26,20H27V21H26zM27,20H28V21H27zM28,20H29V21H28zM30,20H31V21H30zM34,20H35V21H34zM35,20H36V21H35zM36,20H37V21H36zM37,20H38V21H37zM38,20H39V21H38zM5,21H6V22H5zM6,21H7V22H6zM7,21H8V22H7zM10,21H11V22H10zM11,21H12V22H11zM17,21H18V22H17zM19,21H20V22H19zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM27,21H28V22H27zM30,21H31V22H30zM37,21H38V22H37zM2,22H3V23H2zM5,22H6V23H5zM7,22H8V23H7zM8,22H9V23H8zM9,22H10V23H9zM12,22H13V23H12zM13,22H14V23H13zM14,22H15V23H14zM15,22H16V23H15zM19,22H20V23H19zM22,22H23V23H22zM23,22H24V23H23zM24,22H25V23H24zM27,22H28V23H27zM31,22H32V23H31zM32,22H33V23H32zM35,22H36V23H35zM2,23H3V24H2zM4,23H5V24H4zM11,23H12V24H11zM14,23H15V24H14zM15,23H16V24H15zM18,23H19V24H18zM19,23H20V24H19zM22,23H23V24H22zM23,23H24V24H23zM30,23H31V24H30zM32,23H33V24H32zM33,23H34V24H33zM35,23H36V24H35zM37,23H38V24H37zM38,23H39V24H38zM3,24H4V25H3zM5,24H6V25H5zM7,24H8V25H7zM8,24H9V25H8zM9,24H10V25H9zM10,24H11V25H10zM11,24H12V25H11zM13,24H14V25H13zM14,24H15V25H14zM15,24H16V25H15zM16,24H17V25H16zM20,24H21V25H20zM22,24H23V25H22zM23,24H24V25H23zM24,24H25V25H24zM31,24H32V25H31zM33,24H34V25H33zM36,24H37V25H36zM37,24H38V25H37zM38,24H39V25H38zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM6,25H7V26H6zM9,25H10V26H9zM12,25H13V26H12zM14,25H15V26H14zM16,25H17V26H16zM17,25H18V26H17zM19,25H20V26H19zM20,25H21V26H20zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM27,25H28V26H27zM28,25H29V26H28zM29,25H30V26H29zM30,25H31V26H30zM32,25H33V26H32zM34,25H35V26H34zM37,25H38V26H37zM38,25H39V26H38zM5,26H6V27H5zM7,26H8V27H7zM8,26H9V27H8zM9,26H10V27H9zM10,26H11V27H10zM13,26H14V27H13zM14,26H15V27H14zM15,26H16V27H15zM16,26H17V27H16zM18,26H19V27H18zM20,26H21V27H20zM23,26H24V27H23zM27,26H28V27H27zM30,26H31V27H30zM31,26H32V27H31zM32,26H33V27H32zM35,26H36V27H35zM38,26H39V27H38zM3,27H4V28H3zM5,27H6V28H5zM9,27H10V28H9zM14,27H15V28H14zM17,27H18V28H17zM18,27H19V28H18zM20,27H21V28H20zM22,27H23V28H22zM26,27H27V28H26zM27,27H28V28H27zM30,27H31V28H30zM32,27H33V28H32zM37,27H38V28H37zM38,27H39V28H38zM2,28H3V29H2zM4,28H5V29H4zM5,28H6V29H5zM8,28H9V29H8zM10,28H11V29H10zM11,28H12V29H11zM14,28H15V29H14zM16,28H17V29H16zM17,28H18V29H17zM18,28H19V29H18zM19,28H20V29H19zM22,28H23V29H22zM23,28H24V29H23zM31,28H32V29H31zM32,28H33V29H32zM33,28H34V29H33zM34,28H35V29H34zM37,28H38V29H37zM38,28H39V29H38zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM6,29H7V30H6zM10,29H11V30H10zM11,29H12V30H11zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM19,29H20V30H19zM20,29H21V30H20zM23,29H24V30H23zM25,29H26V30H25zM26,29H27V30H26zM27,29H28V30H27zM28,29H29V30H28zM30,29H31V30H30zM34,29H35V30H34zM38,29H39V30H38zM2,30H3V31H2zM4,30H5V31H4zM6,30H7V31H6zM7,30H8V31H7zM8,30H9V31H8zM9,30H10V31H9zM14,30H15V31H14zM15,30H16V31H15zM17,30H18V31H17zM18,30H19V31H18zM19,30H20V31H19zM20,30H21V31H20zM23,30H24V31H23zM25,30H26V31H25zM26,30H27V31H26zM27,30H28V31H27zM29,30H30V31H29zM30,30H31V31H30zM31,30H32V31H31zM32,30H33V31H32zM33,30H34V31H33zM34,30H35V31H34zM10,31H11V32H10zM13,31H14V32H13zM16,31H17V32H16zM18,31H19V32H18zM22,31H23V32H22zM26,31H27V32H26zM28,31H29V32H28zM29,31H30V32H29zM30,31H31V32H30zM34,31H35V32H34zM35,31H36V32H35zM38,31H39V32H38zM2,32H3V33H2zM3,32H4V33H3zM4,32H5V33H4zM5,32H6V33H5zM6,32H7V33H6zM7,32H8V33H7zM8,32H9V33H8zM11,32H12V33H11zM12,32H13V33H12zM15,32H16V33H15zM19,32H20V33H19zM23,32H24V33H23zM24,32H25V33H24zM26,32H27V33H26zM27,32H28V33H27zM29,32H30V33H29zM30,32H31V33H30zM32,32H33V33H32zM34,32H35V33H34zM35,32H36V33H35zM37,32H38V33H37zM38,32H39V33H38zM2,33H3V34H2zM8,33H9V34H8zM12,33H13V34H12zM13,33H14V34H13zM14,33H15V34H14zM15,33H16V34H15zM18,33H19V34H18zM21,33H22V34H21zM23,33H24V34H23zM24,33H25V34H24zM27,33H28V34H27zM30,33H31V34H30zM34,33H35V34H34zM35,33H36V34H35zM37,33H38V34H37zM2,34H3V35H2zM4,34H5V35H4zM5,34H6V35H5zM6,34H7V35H6zM8,34H9V35H8zM10,34H11V35H10zM11,34H12V35H11zM12,34H13V35H12zM14,34H15V35H14zM15,34H16V35H15zM16,34H17V35H16zM21,34H22V35H21zM23,34H24V35H23zM25,34H26V35H25zM26,34H27V35H26zM27,34H28V35H27zM30,34H31V35H30zM31,34H32V35H31zM32,34H33V35H32zM33,34H34V35H33zM34,34H35V35H34zM35,34H36V35H35zM37,34H38V35H37zM38,34H39V35H38zM2,35H3V36H2zM4,35H5V36H4zM5,35H6V36H5zM6,35H7V36H6zM8,35H9V36H8zM11,35H12V36H11zM14,35H15V36H14zM15,35H16V36H15zM17,35H18V36H17zM22,35H23V36H22zM23,35H24V36H23zM30,35H31V36H30zM33,35H34V36H33zM34,35H35V36H34zM37,35H38V36H37zM2,36H3V37H2zM4,36H5V37H4zM5,36H6V37H5zM6,36H7V37H6zM8,36H9V37H8zM10,36H11V37H10zM12,36H13V37H12zM13,36H14V37H13zM14,36H15V37H14zM19,36H20V37H19zM23,36H24V37H23zM27,36H28V37H27zM28,36H29V37H28zM30,36H31V37H30zM31,36H32V37H31zM34,36H35V37H34zM35,36H36V37H35zM36,36H37V37H36zM37,36H38V37H37zM38,36H39V37H38zM2,37H3V38H2zM8,37H9V38H8zM11,37H12V38H11zM12,37H13V38H12zM14,37H15V38H14zM15,37H16V38H15zM16,37H17V38H16zM17,37H18V38H17zM19,37H20V38H19zM20,37H21V38H20zM21,37H22V38H21zM23,37H24V38H23zM24,37H25V38H24zM25,37H26V38H25zM27,37H28V38H27zM29,37H30V38H29zM30,37H31V38H30zM31,37H32V38H31zM33,37H34V38H33zM34,37H35V38H34zM35,37H36V38H35zM37,37H38V38H37zM2,38H3V39H2zM3,38H4V39H3zM4,38H5V39H4zM5,38H6V39H5zM6,38H7V39H6zM7,38H8V39H7zM8,38H9V39H8zM10,38H11V39H10zM11,38H12V39H11zM12,38H13V39H12zM13,38H14V39H13zM15,38H16V39H15zM18,38H19V39H18zM19,38H20V39H19zM22,38H23V39H22zM23,38H24V39H23zM27,38H28V39H27zM30,38H31V39H30zM31,38H32V39H31zM37,38H38V39H37zM38,38H39V39H38z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></div><b>Famme’ na pizz’</b><span class="mono">Il nostro menu</span></div>
+</div></section>
+
+<section class="band menu" id="karte"><div class="in">
+ <span class="mono">— La carta</span>
+ <h2>Tutto quello che esce dal forno.</h2>
+ <div class="grid" id="grid"></div>
+ <p style="margin-top:28px"><a class="btn js-order" href="#karte">Ordina per asporto</a></p>
+ 
+</div></section>
+
+<section class="band info" id="kontakt"><div class="in">
+ <div><span class="mono">Indirizzo</span><h3>Famme’ na pizz’</h3><p>Via Legnano 47<br>20081 Abbiategrasso<br><br>Telefono <a href="tel:+393758194666">375 819 4666</a></p></div>
+ <div><span class="mono">Orari</span><h3>Vi aspettiamo</h3><table class="hours"><tr><td>Lunedì</td><td>chiuso</td></tr><tr><td>Mar – Dom</td><td>18:00–23:00</td></tr></table></div>
+ <div><span class="mono">Asporto e consegna</span><h3>A casa o al banco</h3><p>Ordinate online dalla carta e passate a ritirare all’ora che preferite. Per la consegna a domicilio chiamateci.</p></div>
+</div></section>
+
+<footer><span>Famme’ na pizz’ · Via Legnano 47 · 20081 Abbiategrasso · Bozza: carta, prezzi e immagini sono esempi</span><span>Bozza di GT Solutions · Asporto con GastroLive (app di prova, non collegata al locale) · Immagini: esempi, generate con IA</span></footer>
+
+<div class="cart" id="cart" role="status"><span id="cartTxt"></span><a class="btn js-order" href="#karte">Ordina per asporto</a></div>
+
+<script>
+{
+ /* Link ordini: vuoto = i pulsanti portano alla carta */
+ const BESTELL_URL = 'https://gastro-save.com/app/r/chebello';
+ const order = () => document.querySelectorAll('.js-order').forEach(a => { if (BESTELL_URL) { a.href = BESTELL_URL; a.target = '_blank'; a.rel = 'noopener'; } });
+
+ /* Personalisierung per Link: ?n=Name&o=Ort&s=Straße&p=PLZ Ort&t=Telefon (nichts wird gespeichert) */
+ const Q = new URLSearchParams(location.search), DEF = "Famme’ na pizz’";
+ const clean = v => (v || '').replace(/[<>]/g, '').trim().slice(0, 60);
+ const NAME = clean(Q.get('n')) || DEF, ORT = clean(Q.get('o')) || 'Città', STR = clean(Q.get('s')), PLZ = clean(Q.get('p')), TEL = clean(Q.get('t'));
+ if (NAME !== DEF || ORT !== 'Città' || STR || PLZ || TEL) {
+  const sw = [['Pagina di esempio: nome, carta e prezzi sono esempi', 'Bozza: carta, prezzi e immagini sono esempi'], ['Pagina di esempio di GT Solutions', 'Bozza di GT Solutions'], [DEF, NAME]];
+  if (STR) sw.push(['Via Esempio 1', STR]); if (PLZ) sw.push(['20100 Città', PLZ]); sw.push(['Città', ORT]); if (TEL) sw.push(['02 0000000', TEL]);
+  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); const nodes = []; while (tw.nextNode()) nodes.push(tw.currentNode);
+  nodes.forEach(n => { if (n.parentElement.closest('script,style')) return; let t = n.nodeValue; sw.forEach(([a, b]) => { t = t.split(a).join(b); }); if (t !== n.nodeValue) n.nodeValue = t; });
+  document.title = NAME + ' – Bozza';
+  const hr = document.querySelector('table.hours'); if (hr) { const n = document.createElement('p'); n.textContent = 'Gli orari li inseriamo secondo le Sue indicazioni.'; hr.replaceWith(n); }
+  if (TEL) document.querySelectorAll('a[href^="tel:"]').forEach(a => a.href = 'tel:' + TEL.replace(/[^0-9+]/g, ''));
+ }
+
+ /* Beispielbilder (KI, Higgsfield) – später durch echte Fotos ersetzen */
+ const B = 'https://d8j0ntlcm91z4.cloudfront.net/user_3FGw5P8xBkfK8p8SNSjW3qLp5wy/';
+ const IMG = ['hf_20261123_211854_51e8c903-d344-4d8d-ba73-6040064e26a5.png','hf_20261123_211856_6ae57aa0-301b-4ab6-b98e-1ce1d43f6be3.png','hf_20261123_211854_0fbe0b8e-276a-4a3c-8c6c-aa4485564627.png','hf_20261123_211855_f83d9f1a-de19-4e5d-9292-584fd219f491.png','hf_20261123_211858_c9f9459b-896f-454b-9d4d-5b84d7b13e40.png'].map(x => B + x), OVEN = B + 'hf_20261121_194023_0de893a6-4f50-4b44-a91d-459eacf404ac.png';
+ const P = [
+  {n:'Marinara', d:'La più antica di tutte: pomodoro, aglio, origano e olio. Senza formaggio, e non le manca niente.', z:['Pomodoro San Marzano','Aglio','Origano','Olio extravergine'], a:'glutine', p:6, tag:'Vegana'},
+  {n:'Margherita', d:'Pomodoro, fior di latte e basilico. Tre ingredienti da cui si riconosce una pizzeria.', z:['Pomodoro San Marzano','Fior di latte','Basilico','Olio extravergine'], a:'glutine, latte', p:7, tag:'La classica'},
+  {n:'Burrata e Rucola', d:'Una burrata intera al centro, messa dopo la cottura, con rucola e pomodorini.', z:['Burrata','Rucola','Pomodorini','Parmigiano'], a:'glutine, latte', p:12, tag:'Consigliata'},
+  {n:'Funghi e Tartufo', d:'Pizza bianca con funghi e tartufo nero. Il profumo arriva al tavolo prima di lei.', z:['Funghi champignon','Tartufo nero','Fior di latte','Prezzemolo'], a:'glutine, latte', p:13, tag:'Bianca'},
+  {n:'Diavola', d:'Salame piccante e peperoncino su pomodoro e mozzarella. Per chi la vuole decisa.', z:['Salame piccante','Peperoncino','Fior di latte','Pomodoro'], a:'glutine, latte', p:9.5, tag:'Piccante'}
+ ];
+ const N = P.length, eur = v => v.toFixed(2).replace('.', ',') + ' €', $ = id => document.getElementById(id);
+ const stage = $('stage'), panel = $('panel'), wheel = document.querySelector('.wheel');
+ const boards = P.map((x, i) => { const b = document.createElement('div'); b.className = 'board'; b.style.backgroundImage = `url('${IMG[i]}')`; b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'Pizza ' + x.n); stage.prepend(b); return b; });
+ $('dots').innerHTML = P.map(() => '<i></i>').join(''); const dots = [...$('dots').children];
+ let cur = -1, big = false; const cart = [];
+ const price = () => P[cur].p + (big ? 3 : 0);
+ const drawPrice = () => { panel.querySelector('.pr').textContent = eur(price()); panel.querySelectorAll('.sizes button').forEach((b, k) => b.setAttribute('aria-pressed', String(!!k === big))); };
+ const setPizza = i => { if (i === cur) return; cur = i; const x = P[i];
+  panel.classList.remove('in');
+  panel.innerHTML = `<div class="no"><b>0${i + 1} / 0${N}</b><span class="mono">${x.tag}</span></div><h1>${x.n}</h1><p>${x.d}</p>
+   <ul class="chips">${x.z.map((z, k) => `<li style="transition-delay:${k * 70}ms">${z}</li>`).join('')}</ul>
+   <div class="all">Allergeni: ${x.a}</div>
+   <div class="sizes" role="group" aria-label="Misura"><button type="button">Ø 28 cm</button><button type="button">Ø 33 cm · + 3,00 €</button></div>
+   <div class="buy"><span class="pr"></span><button class="btn" type="button" id="add">Aggiungi</button></div>`;
+  drawPrice(); dots.forEach((d, k) => d.classList.toggle('on', k === i));
+  requestAnimationFrame(() => requestAnimationFrame(() => panel.classList.add('in'))); };
+ panel.addEventListener('click', e => { const s = e.target.closest('.sizes button'); if (s) { big = s !== panel.querySelector('.sizes button'); drawPrice(); return; }
+  if (e.target.closest('#add')) { cart.push(price()); const sum = cart.reduce((a, b) => a + b, 0);
+   $('cartTxt').innerHTML = `${cart.length} nel carrello <small>· ${eur(sum)}</small>`; $('cart').classList.add('on'); document.body.classList.add('hascart'); } });
+
+ /* Karte unten */
+ const more = [['Calzoncino fritto','Pomodoro e mozzarella',3,-1],['Patatine fritte','Porzione piccola o grande',3,-1],['Bufala','Mozzarella di bufala, pomodorini, basilico',11,1],['Prosciutto e Funghi','Prosciutto cotto, funghi, fior di latte',10,3],['Quattro Formaggi','Quattro formaggi, senza pomodoro',10.5,3],['Pastiera napoletana','La fetta, fatta in casa',5,-1],['Panna cotta','Con salsa ai frutti di bosco',5,-1]];
+ $('grid').innerHTML = P.map((x, i) => [x.n, x.z.join(', '), x.p, i]).concat(more).map(([n, d, p, k]) => `<div class="g"><div class="th"${k >= 0 ? ` style="background-image:url('${IMG[k]}')"` : ''}></div><div><b>${n}</b><span>${d}</span></div><i>${eur(p)}</i></div>`).join('');
+ $('ovenPh').style.backgroundImage = `url('${OVEN}')`;
+ order();
+
+ /* Das Rad: Scrollen dreht die Karte */
+ const still = matchMedia('(prefers-reduced-motion: reduce)').matches, STEP = 360 / N;
+ const ease = f => f < .28 ? 0 : f > .72 ? 1 : (t => t * t * (3 - 2 * t))((f - .28) / .44);
+ const frame = () => {
+  const r = wheel.getBoundingClientRect(), W = innerWidth, H = stage.clientHeight, mob = W <= 820;
+  const p = Math.min(.9999, Math.max(0, -r.top / (r.height - H))) * N, i = Math.floor(p);
+  const pos = i < N - 1 ? i + (still ? Math.round(p - i) : ease(p - i)) : N - 1;
+  setPizza(Math.min(N - 1, Math.round(pos)));
+  const sz = mob ? Math.min(W * .86, H * .42) : Math.min(H * .66, W * .42), R = sz * 1.18;
+  /* Brennpunkt und Radmitte: am Handy liegt die Mitte über dem Bild, am Bildschirm rechts davon */
+  const fx = mob ? W / 2 : W * .7, fy = mob ? 74 + sz / 2 : H / 2, cx = mob ? fx : fx + R, cy = mob ? fy - R : fy, a0 = mob ? 90 : 180;
+  boards.forEach((b, k) => { const a = (a0 + (k - pos) * STEP * (mob ? -1 : 1)) * Math.PI / 180;
+   b.style.setProperty('--sz', sz + 'px');
+   b.style.transform = `translate(${cx + R * Math.cos(a)}px, ${cy + R * Math.sin(a)}px) rotate(${(k - pos) * 150}deg)`;
+   b.style.opacity = Math.abs(k - pos) > 1.6 ? 0 : 1; });
+ };
+ let tick = false;
+ addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { frame(); tick = false; }); } }, {passive: true});
+ addEventListener('resize', frame); frame();
+}
+</script>
+</body>
+</html>
